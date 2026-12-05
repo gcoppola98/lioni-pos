@@ -3,164 +3,164 @@ import React, { useState, useEffect } from 'react';
 const items = [
   // Party Heroes: per-foot pricing plus a single $3 cutting board fee.
   { id: '#22', name: 'Custom', price: 0 },
-  { id: '#1', name: '#1', price: 16, category: 'Regular Heroes' , description: "Salami, Fresh Mozzarella, Olive Oil, Salt, Black Pepper And Oregano" },
-  { id: '#2', name: '#2', price: 19, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Olive Oil And Black Pepper" },
-  { id: '#3', name: '#3', price: 20, category: 'Regular Heroes' , description: "Ham, Lioni Fresh Mozzarella, Basil, Sun-Dried Tomatoes, Olive Oil, Salt And Black Pepper" },
-  { id: '#4', name: '#4', price: 13, category: 'Regular Heroes' , description: "Lioni Fresh Mozzarella, Tomato, Basil, Olive Oil, Salt And Pepper" },
-  { id: '#5', name: '#5', price: 22, category: 'Regular Heroes' , description: "Ham, Salami, Swiss Cheese, Olive Oil, And Basil Mix" },
-  { id: '#6', name: '#6', price: 19, category: 'Regular Heroes' , description: "Turkey, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Oregano, Black Pepper" },
-  { id: '#7', name: '#7', price: 23, category: 'Regular Heroes' , description: "Sweet Capicola, Ham, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Vinegar, Olive Oil, Oregano, Salt And Black Pepper" },
-  { id: '#8', name: '#8', price: 18, category: 'Regular Heroes' , description: "Hot Capicola, Yellow American Cheese Or Jalapeño Cheese And A Hot Stuffed Pepper" },
-  { id: '#9', name: '#9', price: 19, category: 'Regular Heroes' , description: "Salami, Lioni Fresh Mozzarella , Roasted Peppers, Olive Oil, Salt And Black Pepper" },
-  { id: '#10', name: '#10', price: 17, category: 'Regular Heroes' , description: "Mortadella, Lioni Fresh Mozzarella, Lettuce And Black Pepper" },
-  { id: '#11', name: '#11', price: 14, category: 'Regular Heroes' , description: "Roasted Peppers, Lioni Fresh Mozzarella, Green Pesto Sauce , A Drizzle Of Olive Oil And Black Pepper" },
-  { id: '#12', name: '#12', price: 22, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Sweet Stuffed Peppers, Lettuce, Olive Oil, Salt And Black Pepper" },
-  { id: '#13', name: '#13', price: 19, category: 'Regular Heroes' , description: "Ham, Bologna, White American Cheese, Lettuce, Mayo And Tomatoes" },
-  { id: '#14', name: '#14', price: 18, category: 'Regular Heroes' , description: "Hot Or Sweet Capicola, Lioni Fresh Mozzarella, Tomatoes, Fresh Basil, Oregano, Olive Oil, Salt And Black Pepper" },
-  { id: '#15', name: '#15', price: 17, category: 'Regular Heroes' , description: "Honey Roasted Turkey, Lioni Fresh Mozzarella, Lettuce, Tomato, Vinegar, Olive Oil, Salt And Black Pepper" },
-  { id: '#16', name: '#16', price: 17, category: 'Regular Heroes' , description: "Roast Beef, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Black Pepper" },
-  { id: '#17', name: '#17', price: 19, category: 'Regular Heroes' , description: "Olive Loaf, Sopressata, White American, Lettuce And Mayo" },
-  { id: '#18', name: '#18', price: 15, category: 'Regular Heroes' , description: "Grilled Italian Sausage, Olive Oil, Vinegar, Lettuce, Salt, Black Pepper, And A Pinch Of Oregano" },
-  { id: '#19', name: '#19', price: 16, category: 'Regular Heroes' , description: "Roast Pork, Lioni Smoked Mozzarella, Olive Oil And Black Pepper" },
-  { id: '#20', name: '#20', price: 16, category: 'Regular Heroes' , description: "Pepper Ham, Swiss Cheese, Tomato And Mayo" },
-  { id: '#21', name: '#21', price: 22, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Pesto Sauce, Olive Oil, And Black Pepper" },
-  { id: '#23', name: '#23', price: 19, category: 'Regular Heroes' , description: "Pepperoni, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil And Lettuce" },
-  { id: '#24', name: '#24', price: 18, category: 'Regular Heroes' , description: "Bologna, White American Cheese, Ham And Mustard" },
-  { id: '#25', name: '#25', price: 25, category: 'Regular Heroes' , description: "Hot Capicola, Salami, Pepperoni, Swiss, Provolone, Stuffed Peppers And Deli Mustard" },
-  { id: '#26', name: '#26', price: 21, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Arugula And Balsamic Vinegar" },
-  { id: '#27', name: '#27', price: 14, category: 'Regular Heroes' , description: "Lioni Fresh Mozzarella , Tomatoes, Arugula, Basil, Olive Oil, Oregano, Salt And Pepper" },
-  { id: '#28', name: '#28', price: 19, category: 'Regular Heroes' , description: "Salami, Provolone, Arugula, Sun-Dried Tomatoes, Olive Oil, Oregano, And Pepper" },
-  { id: '#29', name: '#29', price: 16, category: 'Regular Heroes' , description: "Meatball Parmigiana" },
-  { id: '#30', name: '#30', price: 20, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Tomatoes, Olive Oil, Oregano, Salt And Fresh Basil" },
-  { id: '#31', name: '#31', price: 16, category: 'Regular Heroes' , description: "Sweet Capicola, Provolone, Lettuce, Tomatoes, Mustard And Mayo" },
-  { id: '#32', name: '#32', price: 20, category: 'Regular Heroes' , description: "Grilled Chicken, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Vinegar, Salt And Pepper" },
-  { id: '#33', name: '#33', price: 16, category: 'Regular Heroes' , description: "Sweet Or Hot Grilled Italian Sausage, And Bruschetta" },
-  { id: '#34', name: '#34', price: 18, category: 'Regular Heroes' , description: "Hot Italian Sausage, Bruschetta, And Lioni Fresh Mozzarella" },
-  { id: '#35', name: '#35', price: 16, category: 'Regular Heroes' , description: "Chicken Cutlet Parmigiana" },
-  { id: '#36', name: '#36', price: 12, category: 'Regular Heroes' , description: "Potatoes And Eggs" },
-  { id: '#37', name: '#37', price: 16, category: 'Regular Heroes' , description: "Turkey, American Cheese, Tomatoes And Mustard" },
-  { id: '#38', name: '#38', price: 16, category: 'Regular Heroes' , description: "Bologna, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Pepper" },
-  { id: '#39', name: '#39', price: 14, category: 'Regular Heroes' , description: "Tuna Fish, Lioni Fresh Mozzarella, Lettuce And Tomato" },
-  { id: '#40', name: '#40', price: 14, category: 'Regular Heroes' , description: "Italian Tuna Fish, Lettuce , Tomato, And Onions" },
-  { id: '#41', name: '#41', price: 21, category: 'Regular Heroes' , description: "Milk-Fed Veal Parmigiana With Grated Cheese" },
-  { id: '#42', name: '#42', price: 19, category: 'Regular Heroes' , description: "Hot Sopressata, Bruschetta And Lioni Fresh Mozzarella" },
-  { id: '#43', name: '#43', price: 19, category: 'Regular Heroes' , description: "Sopressata, Lioni Fresh Mozzarella And Red Pesto" },
-  { id: '#44', name: '#44', price: 18, category: 'Regular Heroes' , description: "Broccoli Rabe And Italian Sausage" },
-  { id: '#45', name: '#45', price: 15, category: 'Regular Heroes' , description: "Sicilian Salami, Swiss Cheese And Deli Mustard" },
-  { id: '#46', name: '#46', price: 20, category: 'Regular Heroes' , description: "Sopressata (Hot Or Sweet) Ham, Provolone, Lettuce, Tomatoes, Oil And Vinegar" },
-  { id: '#47', name: '#47', price: 27, category: 'Regular Heroes' , description: "Bresaola, Arugula, Olive Oil, Shaved Reggiano, Pepper And Oregano" },
-  { id: '#48', name: '#48', price: 19, category: 'Regular Heroes' , description: "Sicilian Salami, Genoa Salami, And Lioni Fresh Mozzarella" },
-  { id: '#49', name: '#49', price: 16, category: 'Regular Heroes' , description: "Italian Sausage And Peppers" },
-  { id: '#50', name: '#50', price: 18, category: 'Regular Heroes' , description: "Hot Turkey, Lioni Fresh Mozzarella, And Gravy" },
-  { id: '#51', name: '#51', price: 14, category: 'Regular Heroes' , description: "Lioni Fresh Mozzarella, Arugula, And Roasted Peppers" },
-  { id: '#52', name: '#52', price: 18, category: 'Regular Heroes' , description: "Roast Beef, Lioni Fresh Mozzarella, And Brown Gravy" },
-  { id: '#53', name: '#53', price: 16, category: 'Regular Heroes' , description: "Eggplant Parmigiana" },
-  { id: '#54', name: '#54', price: 20, category: 'Regular Heroes' , description: "Chicken Cutlet, Melted Lioni Fresh Mozzarella, Crispy Bacon, Bbq Sauce" },
-  { id: '#55', name: '#55', price: 21, category: 'Regular Heroes' , description: "Ham, Salami, Provolone, Shaved Reggiano, Olive Oil Salt & Pepper" },
-  { id: '#56', name: '#56', price: 16, category: 'Regular Heroes' , description: "Salami, Provolone, Olive Oil, Lettuce & Tomato" },
-  { id: '#57', name: '#57', price: 20, category: 'Regular Heroes' , description: "Honey Turkey, Ham Cappy, Lioni Fresh Mozzarella, Tomato, Olive Oil, Salt, Pepper & Oregano" },
-  { id: '#58', name: '#58', price: 16, category: 'Regular Heroes' , description: "(You’Ll Go Out Of Your Head For This One) Mortadella With Pistachio, Fresh Ricotta, Salt & Pepper" },
-  { id: '#59', name: '#59', price: 23, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Mortadella, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, Oregano" },
-  { id: '#60', name: '#60', price: 18, category: 'Regular Heroes' , description: "Fried Eggplant, Lioni Fresh Mozzarella, & Mushroom Stuffing" },
-  { id: '#61', name: '#61', price: 20, category: 'Regular Heroes' , description: "Sicilian Salami, Ham Cappy, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, & Oregano" },
-  { id: '#62', name: '#62', price: 22, category: 'Regular Heroes' , description: "Chicken Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, And Basil Mix" },
-  { id: '#63', name: '#63', price: 21, category: 'Regular Heroes' , description: "Ham, Sopressata ,White American, Honey Mustard, Lettuce, Tomato, Gardenia Salad" },
-  { id: '#64', name: '#64', price: 19, category: 'Regular Heroes' , description: "Sopressata, Roast Beef, White American & Balsamic Vinegar" },
-  { id: '#65', name: '#65', price: 20, category: 'Regular Heroes' , description: "Grilled Chicken, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
-  { id: '#66', name: '#66', price: 20, category: 'Regular Heroes' , description: "Chicken Cutlet, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
-  { id: '#67', name: '#67', price: 16, category: 'Regular Heroes' , description: "Roast Beef, White American Cheese, Lettuce, Tomato & Mayo" },
-  { id: '#68', name: '#68', price: 19, category: 'Regular Heroes' , description: "Turkey, Roast Beef, Jalapeño Cheese And Hot Sauce" },
-  { id: '#69', name: '#69', price: 25, category: 'Regular Heroes' , description: "Roast Beef, Sopressata, Lioni Fresh Mozzarella, Italian Sausage, & Stuffed Mushroom" },
-  { id: '#70', name: '#70', price: 18, category: 'Regular Heroes' , description: "Chicken Cutlet, Provolone, Balsamic Vinegar, Roasted Peppers, Salt & Pepper" },
-  { id: '#71', name: '#71', price: 20, category: 'Regular Heroes' , description: "Chicken Cutlet, Lioni Fresh Mozzarella, Roasted Peppers, Balsamic Vinegar" },
-  { id: '#72', name: '#72', price: 16, category: 'Regular Heroes' , description: "Ham Cappy, Lioni Fresh Mozzarella, Lettuce , Tomato, Olive Oil, Salt & Pepper" },
-  { id: '#73', name: '#73', price: 18, category: 'Regular Heroes' , description: "Hot Sopressata, Jalapeno Cheese, Hot Stuffed Pepper, And A Dash Of Hot Sauce" },
-  { id: '#74', name: '#74', price: 16, category: 'Regular Heroes' , description: "Italian Sausage- Sweet Or Hot And Melted White American Cheese" },
-  { id: '#75', name: '#75', price: 18, category: 'Regular Heroes' , description: "Oven Gold Turkey, Fried Eggplant And Yellow American Cheese" },
-  { id: '#76', name: '#76', price: 21, category: 'Regular Heroes' , description: "Roast Beef, Sopressata, White American Cheese And Gardenia Salad" },
-  { id: '#77', name: '#77', price: 16, category: 'Regular Heroes' , description: "Honey Turkey, Munster Cheese And Bbq Sauce" },
-  { id: '#78', name: '#78', price: 20, category: 'Regular Heroes' , description: "Grilled Chicken, Lioni Fresh Mozzarella, Fried Eggplant & Honey Mustard" },
-  { id: '#79', name: '#79', price: 15, category: 'Regular Heroes' , description: "Fried Meat Balls, Lettuce, Vinegar, Salt & Pepper" },
-  { id: '#80', name: '#80', price: 22, category: 'Regular Heroes' , description: "Steak (Thursdays Only ) With Leoni Fresh Mozzarella, Peppers & Onions" },
-  { id: '#81', name: '#81', price: 25, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Pepper Ham, Salami, Swiss Cheese, Olive Oil & Oregano" },
-  { id: '#82', name: '#82', price: 18, category: 'Regular Heroes' , description: "Pepperoni, Provolone Cheese, Mustard And Hot Or Sweet Stuffed Peppers" },
-  { id: '#83', name: '#83', price: 15, category: 'Regular Heroes' , description: "Turkey, Shredded Lettuce, Tomato, Red Onion, Olive Oil, Vinegar, Salt & Pepper" },
-  { id: '#84', name: '#84', price: 16, category: 'Regular Heroes' , description: "Roastpork, Muenster Cheese, Lettuce, Tomato, Salt & Pepper" },
- { id: '#85', name: '#85', price: 20, category: 'Regular Heroes' , description: "Meatballs, Fresh Ricotta, Grated Cheese, & Basil Mix" },
-  { id: '#86', name: '#86', price: 16, category: 'Regular Heroes' , description: "Mortadella, Provolone, Lettuce, Tomato, Olive Oil, Vinegar, Salt & Pepper" },
-  { id: '#87', name: '#87', price: 20, category: 'Regular Heroes' , description: "Shrimp Parmigiana (Fridays Only )" },
-  { id: '#88', name: '#88', price: 18, category: 'Regular Heroes' , description: "Fried Eggplant, Fresh Ricotta, Salt, Pepper, Basil & Sun-Dried Tomatoes" },
-  { id: '#89', name: '#89', price: 18, category: 'Regular Heroes' , description: "Salami, Provolone, And Roasted Peppers" },
-  { id: '#90', name: '#90', price: 20, category: 'Regular Heroes' , description: "Roast Beef, Stuffed Mushrooms, Lioni Fresh Mozzarella, Gravy, Salt & Pepper" },
-  { id: '#91', name: '#91', price: 18, category: 'Regular Heroes' , description: "Sweet Italian Sausage, Fresh Ricotta, Tomato Sauce & Romano Cheese" },
-  { id: '#92', name: '#92', price: 18, category: 'Regular Heroes' , description: "Sopressata, White American Cheese And Mushroom Stuffing" },
-  { id: '#93', name: '#93', price: 18, category: 'Regular Heroes' , description: "Bologna, Pepperoni, Yellow American Cheese & Mustard" },
-  { id: '#94', name: '#94', price: 25, category: 'Regular Heroes' , description: "Ham, Eggplant, Sopressata, White American, Lioni Fresh Mozzarella" },
-  { id: '#95', name: '#95', price: 23, category: 'Regular Heroes' , description: "Chicken Cutlet, Hot Sopressata, Provolone, Hot Stuffed Peppers" },
-  { id: '#96', name: '#96', price: 20, category: 'Regular Heroes' , description: "Chicken Cutlet, Sausage, Melted White American, With Brown Gravy" },
-  { id: '#97', name: '#97', price: 19, category: 'Regular Heroes' , description: "Roast Beef, Ham, White American, Deli Mustard, And Honey Mustard" },
-  { id: '#98', name: '#98', price: 25, category: 'Regular Heroes' , description: "Ham, Mortadella, Bologna, Lioni Fresh Mozzarella And Lioni’S Basil Mix" },
-  { id: '#99', name: '#99', price: 21, category: 'Regular Heroes' , description: "Milk Fed Veal Cutlet, Lioni Fresh Mozzarella, Topped With Bruschetta" },
-  { id: '#100', name: '#100', price: 18, category: 'Regular Heroes' , description: "Grilled Chicken, Melted White American, Topped With Mushroom Mix" },
-  { id: '#101', name: '#101', price: 20, category: 'Regular Heroes' , description: "Sausage, Roast Pork, Lioni Fresh Mozzarella, And Basil Mix" },
-  { id: '#102', name: '#102', price: 25, category: 'Regular Heroes' , description: "Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
-  { id: '#103', name: '#103', price: 23, category: 'Regular Heroes' , description: "Salami, Provolone, Mortadella, Sweet Capicola, Lettuce, Tomato, Oil And Vinegar" },
-  { id: '#375', name: '#375', price: 19, category: 'Regular Heroes' , description: "Chicken Cutlet, Roast Beef, White American, Honey Mustard" },
-  { id: '#105', name: '#105', price: 18, category: 'Regular Heroes' , description: "Sopressata, Provolone, Balsamic Vinegar & Basil Mix" },
-  { id: '#106', name: '#106', price: 27, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Stuffed Peppers And Reggiano Cheese" },
-  { id: '#107', name: '#107', price: 25, category: 'Regular Heroes' , description: "Roast Beef, Sopressata, Lioni Fresh Mozzarella, Muenster Cheese, And Bruschetta" },
-  { id: '#108', name: '#108', price: 28, category: 'Regular Heroes' , description: "Chicken Cutlet, Ham, Balsamic Vinegar, Stuffed Peppers, Basil Mix, Lioni Fresh Mozzarella And White American" },
-  { id: '#109', name: '#109', price: 21, category: 'Regular Heroes' , description: "Mortadella, Chicken Cutlet, Ham, Horseradish And Mayo" },
-  { id: '#110', name: '#110', price: 23, category: 'Regular Heroes' , description: "Capicola, Prosciutto Di Parma, Olive Loaf, Lioni Fresh Mozzarella, Bruschetta, And A Drizzle Of Balsamic Vinegar" },
-  { id: '#111', name: '#111', price: 25, category: 'Regular Heroes' , description: "Eggplant, Roast Beef, Mozzarella, White American, Bruschetta, Sun-Dried Tomato, Stuffed Peppers, Balsamic Vinegar" },
-  { id: '#112', name: '#112', price: 20, category: 'Regular Heroes' , description: "Ham, Roast Beef, Lioni Fresh Mozzarella And Honey Mustard" },
-  { id: '#113', name: '#113', price: 24, category: 'Regular Heroes' , description: "Ham, Roast Beef, White American Lioni Fresh Mozzarella, Bread Butter Pickles , Mayo And Horseradish Mix" },
-  { id: '#114', name: '#114', price: 22, category: 'Regular Heroes' , description: "Chicken Cutlet, Fried Peppers, Stuffed Peppers, Basil Mix And A Drizzle Of Balsamic Vinegar" },
-  { id: '#115', name: '#115', price: 29, category: 'Regular Heroes' , description: "Prosciutto, Sweet Capicola, Ceasar Dressing, Stuffed Peppers, Marinated Sun-Dried Tomatoes, Romano Cheese, Mozzarella" },
-  { id: '#116', name: '#116', price: 25, category: 'Regular Heroes' , description: "Grilled Chicken, Prosciutto Di Parma, Sun-Dried Tomatoes, Lioni Fresh Mozzarella And Bruschetta" },
-  { id: '#117', name: '#117', price: 22, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, And Lioni’S Basil Mix" },
-  { id: '#118', name: '#118', price: 25, category: 'Regular Heroes' , description: "Chicken Cutlet, Roast Beef, Mortadella, Lioni Fresh Mozzarella And Basil Mix" },
-  { id: '#119', name: '#119', price: 29, category: 'Regular Heroes' , description: "Chicken Cutlet, Salami, Ham, Olive Oil, Basil Mix, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Balsamic Vinegar" },
-  { id: '#120', name: '#120', price: 20, category: 'Regular Heroes' , description: "Fried Eggplant, Ham Capicola, Basil Mix, And Melted White American" },
-  { id: '#121', name: '#121', price: 22, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella And Bruschetta" },
-  { id: '#122', name: '#122', price: 24, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Fresh Ricotta, Lioni Fresh Mozzarella, And Sautéed Peppers" },
-  { id: '#123', name: '#123', price: 21, category: 'Regular Heroes' , description: "Chicken Cutlet, White American, Muffaletta And Sweet Stuffed Peppers" },
-  { id: '#124', name: '#124', price: 23, category: 'Regular Heroes' , description: "Fried Eggplant, Prosciutto Di Parma, Basil Mix, Lioni Fresh Mozzarella, Romano And Balsamic Vinegar" },
-  { id: '#125', name: '#125', price: 28, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Cappicola, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar" },
-  { id: '#126', name: '#126', price: 19, category: 'Regular Heroes' , description: "Fried Eggplant, Salami, Olive Oil And Lioni Fresh Mozzarella" },
-  { id: '#127', name: '#127', price: 21, category: 'Regular Heroes' , description: "Fried Eggplant, Mortadella, Lioni Smoked Mozzarella, American White, Olive Oil, Salt, Pepper, And Oregano" },
-  { id: '#128', name: '#128', price: 25, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar And Extra Virgin Olive Oil And Roasted Peppers" },
-  { id: '#129', name: '#129', price: 25, category: 'Regular Heroes' , description: "Veal, Meatball, And Eggplant Parmesan Hero (All Three) (Melted Mozzarella With Sauce)" },
-  { id: '#130', name: '#130', price: 20, category: 'Regular Heroes' , description: "Home Made Roastbeef, Onions, Prosciutto Di Parma, And White American Cheese Melted To Perfection" },
-  { id: '#131', name: '#131', price: 21, category: 'Regular Heroes' , description: "Chicken Cutlet, Fried Eggplant, 10 Cheese Garlic Mix, And Basil Mix" },
-  { id: '#132', name: '#132', price: 27, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Sopressata, Banana Peppers, Drizzle Of Balsamic Vinegar, Lioni Fresh Mozzarella And Basil Mix" },
-  { id: '#133', name: '#133', price: 26, category: 'Regular Heroes' , description: "Cappy Ham, Capicola, Salami, Lioni Fresh Mozzarella, Lettuce, Tomato, Mayo, Olive Oil, Salt, Pepper & Onion And Stuffed Peppers" },
-  { id: '#134', name: '#134', price: 18, category: 'Regular Heroes' , description: "Chicken Cutlet, Lioni Fresh Mozzarella, Tomatoes, Red Onions, Garlic, Oregano, Salt & Pepper" },
-  { id: '#135', name: '#135', price: 21, category: 'Regular Heroes' , description: "Veal Cutlet, Hot Or Sweet Stuffed Peppers, Lioni Fresh Mozzarella" },
-  { id: '#136', name: '#136', price: 23, category: 'Regular Heroes' , description: "Ham, Grilled Chicken, Ceasar Dressing, Lioni Fresh Mozzarella, Melted American Cheese" },
-  { id: '#137', name: '#137', price: 25, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Roast Beef, Lioni Fresh Mozzarella, Sun-Dried Tomatoes And Balsamic Vinegar" },
-  { id: '#138', name: '#138', price: 26, category: 'Regular Heroes' , description: "Veal Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Sweet Or Hot Peppers, Oil" },
-  { id: '#139', name: '#139', price: 25, category: 'Regular Heroes' , description: "Prosciutto Di Parma, Capicola, Sopressata, Lioni Fresh Mozzarella, Provlone, Brushcetta, And Balsamic Vinegar" },
-  { id: '#1A', name: '#1A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Mortadella, Lioni Smoked Mozzarella And Basil Mix" },
-  { id: '#2A', name: '#2A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Hot Capitol, Lioni Smoked Mozzarella, Basil Mix, And Olive Oil" },
-  { id: '#3A', name: '#3A', price: 22, category: 'Smoked Mozzarella Heroes' , description: "Prosciutto Di Parma, Lioni Smoked Mozzarella, Roasted Pepper And Oregano" },
-  { id: '#4A', name: '#4A', price: 16, category: 'Smoked Mozzarella Heroes' , description: "Roasted Turkey, Lioni Smoked Mozzarella, Olive Oil, Salt, Pepper And Oregano" },
-  { id: '#5A', name: '#5A', price: 20, category: 'Smoked Mozzarella Heroes' , description: "Ham, Salami, Lioni Smoked Mozzarella, Olive Oil, Oregano, And Pepper" },
-  { id: '#6A', name: '#6A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Pepper Turkey, Lioni Smoked Mozzarella, Bruschetta, And Olive Oil" },
-  { id: '#7A', name: '#7A', price: 20, category: 'Smoked Mozzarella Heroes' , description: "Chicken Cutlet, Lioni Smoked Mozzarella, Pesto Sauce, Oregano, Salt And Pepper" },
-  { id: '#8A', name: '#8A', price: 22, category: 'Smoked Mozzarella Heroes' , description: "Grilled Chicken, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, With American Cheese ( Served Warm)" },
-  { id: '#9A', name: '#9A', price: 21, category: 'Smoked Mozzarella Heroes' , description: "Cappy Ham, Sweet Sopressata, Lioni Smoked Mozzarella, Lettuce, Tomato, Olive Oil, Salt, Pepper And Oregano" },
-  { id: '#10A', name: '#10A', price: 16, category: 'Smoked Mozzarella Heroes' , description: "Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Arugula, Olive Oil, Lettuce, Salt Pepper And Oregano" },
-  { id: '#11A', name: '#11A', price: 18, category: 'Smoked Mozzarella Heroes' , description: "Lioni Smoked Mozaarella, Fried Eggplant, Roasted Peppers, Olive Oil, Balsamic Vinegar, Oregano, Salt And Pepper" },
-  { id: 'P1', name: 'P1', price: 24, category: '"P" Heroes', description: "Ham, Salami, Pepperoni, Soppressata, Fresh Mozzarella, Roasted Peppers" },
-  { id: 'P2', name: 'P2', price: 24, category: '"P" Heroes', description: "Ham, Turkey, Roast Beef, Virginia Ham, Yellow American Cheese, Swiss Cheese, Lettuce, Tomato" },
-  { id: 'P3', name: 'P3', price: 19, category: '"P" Heroes', description: "Sausage & Peppers Topped With Melted White American Cheese & Tomato Sauce" },
-  { id: 'P4', name: 'P4', price: 20, category: '"P" Heroes', description: "Mortadella, Fresh Ricotta, Homemade Basil Mix, Grated Romano Cheese, Salt & Pepper, Olive Oil, All Toasted" },
-  { id: 'P5', name: 'P5', price: 24, category: '"P" Heroes', description: "Roast Pork, Genoa Salami, Virginia Ham, Swiss Cheese, Lioni Smoked Mozzarella, Basil Mix, Deli Mustard, Sliced Pickles" },
-  { id: 'P6', name: 'P6', price: 24, category: '"P" Heroes', description: "Prosciutto Parma, Lioni Fresh Mozzarella, Roasted Peppers, Extra Virgin Olive Oil, Balsamic Glaze" },
+  { id: '#1', name: '#1', price: 16, category: 'Regular Heroes' , description: "Frank Sinatra — Salami, Fresh Mozzarella, Olive Oil, Salt, Black Pepper And Oregano" },
+  { id: '#2', name: '#2', price: 19, category: 'Regular Heroes' , description: "Dean Martin — Prosciutto Di Parma, Lioni Fresh Mozzarella, Olive Oil And Black Pepper" },
+  { id: '#3', name: '#3', price: 20, category: 'Regular Heroes' , description: "Perry Como — Ham, Lioni Fresh Mozzarella, Basil, Sun-Dried Tomatoes, Olive Oil, Salt And Black Pepper" },
+  { id: '#4', name: '#4', price: 13, category: 'Regular Heroes' , description: "The Italiano — Lioni Fresh Mozzarella, Tomato, Basil, Olive Oil, Salt And Pepper" },
+  { id: '#5', name: '#5', price: 22, category: 'Regular Heroes' , description: "Michael Angarano — Ham, Salami, Swiss Cheese, Olive Oil, And Basil Mix" },
+  { id: '#6', name: '#6', price: 19, category: 'Regular Heroes' , description: "Joe DiMaggio — Turkey, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Oregano, Black Pepper" },
+  { id: '#7', name: '#7', price: 23, category: 'Regular Heroes' , description: "Rocky Marciano — Sweet Capicola, Ham, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Vinegar, Olive Oil, Oregano, Salt And Black Pepper" },
+  { id: '#8', name: '#8', price: 18, category: 'Regular Heroes' , description: "Bensonhurst Special — Hot Capicola, Yellow American Cheese Or Jalapeño Cheese And A Hot Stuffed Pepper" },
+  { id: '#9', name: '#9', price: 19, category: 'Regular Heroes' , description: "Jerry Ferrara — Salami, Lioni Fresh Mozzarella , Roasted Peppers, Olive Oil, Salt And Black Pepper" },
+  { id: '#10', name: '#10', price: 17, category: 'Regular Heroes' , description: "Mario Lanza — Mortadella, Lioni Fresh Mozzarella, Lettuce And Black Pepper" },
+  { id: '#11', name: '#11', price: 14, category: 'Regular Heroes' , description: "Vince Lombardi — Roasted Peppers, Lioni Fresh Mozzarella, Green Pesto Sauce , A Drizzle Of Olive Oil And Black Pepper" },
+  { id: '#12', name: '#12', price: 22, category: 'Regular Heroes' , description: "Sophia Loren — Prosciutto Di Parma, Lioni Fresh Mozzarella, Sweet Stuffed Peppers, Lettuce, Olive Oil, Salt And Black Pepper" },
+  { id: '#13', name: '#13', price: 19, category: 'Regular Heroes' , description: "Yogi Berra — Ham, Bologna, White American Cheese, Lettuce, Mayo And Tomatoes" },
+  { id: '#14', name: '#14', price: 18, category: 'Regular Heroes' , description: "Alfonso Supremo — Hot Or Sweet Capicola, Lioni Fresh Mozzarella, Tomatoes, Fresh Basil, Oregano, Olive Oil, Salt And Black Pepper" },
+  { id: '#15', name: '#15', price: 17, category: 'Regular Heroes' , description: "My Italian Honey — Honey Roasted Turkey, Lioni Fresh Mozzarella, Lettuce, Tomato, Vinegar, Olive Oil, Salt And Black Pepper" },
+  { id: '#16', name: '#16', price: 17, category: 'Regular Heroes' , description: "Phil Rizzutto (Phil Rizzuto) — Roast Beef, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Black Pepper" },
+  { id: '#17', name: '#17', price: 19, category: 'Regular Heroes' , description: "Vinny Testaverde — Olive Loaf, Sopressata, White American, Lettuce And Mayo" },
+  { id: '#18', name: '#18', price: 15, category: 'Regular Heroes' , description: "Joe Torre — Grilled Italian Sausage, Olive Oil, Vinegar, Lettuce, Salt, Black Pepper, And A Pinch Of Oregano" },
+  { id: '#19', name: '#19', price: 16, category: 'Regular Heroes' , description: "Mike Piazza — Roast Pork, Lioni Smoked Mozzarella, Olive Oil And Black Pepper" },
+  { id: '#20', name: '#20', price: 16, category: 'Regular Heroes' , description: "Robert De Niro — Pepper Ham, Swiss Cheese, Tomato And Mayo" },
+  { id: '#21', name: '#21', price: 22, category: 'Regular Heroes' , description: "Jerry Vale — Prosciutto Di Parma, Lioni Fresh Mozzarella, Pesto Sauce, Olive Oil, And Black Pepper" },
+  { id: '#23', name: '#23', price: 19, category: 'Regular Heroes' , description: "Ernest Borgnine — Pepperoni, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil And Lettuce" },
+  { id: '#24', name: '#24', price: 18, category: 'Regular Heroes' , description: "Jimmy Durante — Bologna, White American Cheese, Ham And Mustard" },
+  { id: '#25', name: '#25', price: 25, category: 'Regular Heroes' , description: "Louie Prima (Louis Prima) — Hot Capicola, Salami, Pepperoni, Swiss, Provolone, Stuffed Peppers And Deli Mustard" },
+  { id: '#26', name: '#26', price: 21, category: 'Regular Heroes' , description: "Connie Francis — Prosciutto Di Parma, Lioni Fresh Mozzarella, Arugula And Balsamic Vinegar" },
+  { id: '#27', name: '#27', price: 14, category: 'Regular Heroes' , description: "Gina Lollobrigida — Lioni Fresh Mozzarella , Tomatoes, Arugula, Basil, Olive Oil, Oregano, Salt And Pepper" },
+  { id: '#28', name: '#28', price: 19, category: 'Regular Heroes' , description: "Anna Magnani — Salami, Provolone, Arugula, Sun-Dried Tomatoes, Olive Oil, Oregano, And Pepper" },
+  { id: '#29', name: '#29', price: 16, category: 'Regular Heroes' , description: "Pavarotti — Meatball Parmigiana" },
+  { id: '#30', name: '#30', price: 20, category: 'Regular Heroes' , description: "Tommy Lasorda — Prosciutto Di Parma, Lioni Fresh Mozzarella, Tomatoes, Olive Oil, Oregano, Salt And Fresh Basil" },
+  { id: '#31', name: '#31', price: 16, category: 'Regular Heroes' , description: "Joe Montana — Sweet Capicola, Provolone, Lettuce, Tomatoes, Mustard And Mayo" },
+  { id: '#32', name: '#32', price: 20, category: 'Regular Heroes' , description: "Dan Marino — Grilled Chicken, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Vinegar, Salt And Pepper" },
+  { id: '#33', name: '#33', price: 16, category: 'Regular Heroes' , description: "Tony Bennett — Sweet Or Hot Grilled Italian Sausage, And Bruschetta" },
+  { id: '#34', name: '#34', price: 18, category: 'Regular Heroes' , description: "Rocky Graziano — Hot Italian Sausage, Bruschetta, And Lioni Fresh Mozzarella" },
+  { id: '#35', name: '#35', price: 16, category: 'Regular Heroes' , description: "Mario Andretti — Chicken Cutlet Parmigiana" },
+  { id: '#36', name: '#36', price: 12, category: 'Regular Heroes' , description: "Phil Esposito — Potatoes And Eggs" },
+  { id: '#37', name: '#37', price: 16, category: 'Regular Heroes' , description: "Lou Carnesecca — Turkey, American Cheese, Tomatoes And Mustard" },
+  { id: '#38', name: '#38', price: 16, category: 'Regular Heroes' , description: "Annette Funicello and Frankie Avalon — Bologna, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Pepper" },
+  { id: '#39', name: '#39', price: 14, category: 'Regular Heroes' , description: "Bill Gallo — Tuna Fish, Lioni Fresh Mozzarella, Lettuce And Tomato" },
+  { id: '#40', name: '#40', price: 14, category: 'Regular Heroes' , description: "Joe Pesci — Italian Tuna Fish, Lettuce , Tomato, And Onions" },
+  { id: '#41', name: '#41', price: 21, category: 'Regular Heroes' , description: "Nonna and Nonno — Milk-Fed Veal Parmigiana With Grated Cheese" },
+  { id: '#42', name: '#42', price: 19, category: 'Regular Heroes' , description: "Al Martino — Hot Sopressata, Bruschetta And Lioni Fresh Mozzarella" },
+  { id: '#43', name: '#43', price: 19, category: 'Regular Heroes' , description: "Vic Damone — Sopressata, Lioni Fresh Mozzarella And Red Pesto" },
+  { id: '#44', name: '#44', price: 18, category: 'Regular Heroes' , description: "Paul Sorvino — Broccoli Rabe And Italian Sausage" },
+  { id: '#45', name: '#45', price: 15, category: 'Regular Heroes' , description: "Pat Cooper — Sicilian Salami, Swiss Cheese And Deli Mustard" },
+  { id: '#46', name: '#46', price: 20, category: 'Regular Heroes' , description: "Dom DeLuise — Sopressata (Hot Or Sweet) Ham, Provolone, Lettuce, Tomatoes, Oil And Vinegar" },
+  { id: '#47', name: '#47', price: 27, category: 'Regular Heroes' , description: "Leonardo Da Vinci — Bresaola, Arugula, Olive Oil, Shaved Reggiano, Pepper And Oregano" },
+  { id: '#48', name: '#48', price: 19, category: 'Regular Heroes' , description: "Don Amici — Sicilian Salami, Genoa Salami, And Lioni Fresh Mozzarella" },
+  { id: '#49', name: '#49', price: 16, category: 'Regular Heroes' , description: "Sylvester Stallone — Italian Sausage And Peppers" },
+  { id: '#50', name: '#50', price: 18, category: 'Regular Heroes' , description: "Jake La Motta — Hot Turkey, Lioni Fresh Mozzarella, And Gravy" },
+  { id: '#51', name: '#51', price: 14, category: 'Regular Heroes' , description: "Lou Monte — Lioni Fresh Mozzarella, Arugula, And Roasted Peppers" },
+  { id: '#52', name: '#52', price: 18, category: 'Regular Heroes' , description: "Lee Lacocca (Lee Iacocca) — Roast Beef, Lioni Fresh Mozzarella, And Brown Gravy" },
+  { id: '#53', name: '#53', price: 16, category: 'Regular Heroes' , description: "Giovanni da Verrazano — Eggplant Parmigiana" },
+  { id: '#54', name: '#54', price: 20, category: 'Regular Heroes' , description: "Maestro — Chicken Cutlet, Melted Lioni Fresh Mozzarella, Crispy Bacon, Bbq Sauce" },
+  { id: '#55', name: '#55', price: 21, category: 'Regular Heroes' , description: "John Dispirito — Ham, Salami, Provolone, Shaved Reggiano, Olive Oil Salt & Pepper" },
+  { id: '#56', name: '#56', price: 16, category: 'Regular Heroes' , description: "Vinny Vella — Salami, Provolone, Olive Oil, Lettuce & Tomato" },
+  { id: '#57', name: '#57', price: 20, category: 'Regular Heroes' , description: "Vincent Gardenia — Honey Turkey, Ham Cappy, Lioni Fresh Mozzarella, Tomato, Olive Oil, Salt, Pepper & Oregano" },
+  { id: '#58', name: '#58', price: 16, category: 'Regular Heroes' , description: "Teddy Randazzo — (You’Ll Go Out Of Your Head For This One) Mortadella With Pistachio, Fresh Ricotta, Salt & Pepper" },
+  { id: '#59', name: '#59', price: 23, category: 'Regular Heroes' , description: "John Franco — Prosciutto Di Parma, Mortadella, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, Oregano" },
+  { id: '#60', name: '#60', price: 18, category: 'Regular Heroes' , description: "Marisa Tomei — Fried Eggplant, Lioni Fresh Mozzarella, & Mushroom Stuffing" },
+  { id: '#61', name: '#61', price: 20, category: 'Regular Heroes' , description: "Tony Danza — Sicilian Salami, Ham Cappy, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, & Oregano" },
+  { id: '#62', name: '#62', price: 22, category: 'Regular Heroes' , description: "Alyssa Milano — Chicken Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, And Basil Mix" },
+  { id: '#63', name: '#63', price: 21, category: 'Regular Heroes' , description: "Danny DeVito — Ham, Sopressata ,White American, Honey Mustard, Lettuce, Tomato, Gardenia Salad" },
+  { id: '#64', name: '#64', price: 19, category: 'Regular Heroes' , description: "Frankie Valli — Sopressata, Roast Beef, White American & Balsamic Vinegar" },
+  { id: '#65', name: '#65', price: 20, category: 'Regular Heroes' , description: "Danny Aiello — Grilled Chicken, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
+  { id: '#66', name: '#66', price: 20, category: 'Regular Heroes' , description: "Marco Polo — Chicken Cutlet, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
+  { id: '#67', name: '#67', price: 16, category: 'Regular Heroes' , description: "Amerigo Vespucci — Roast Beef, White American Cheese, Lettuce, Tomato & Mayo" },
+  { id: '#68', name: '#68', price: 19, category: 'Regular Heroes' , description: "William Paca — Turkey, Roast Beef, Jalapeño Cheese And Hot Sauce" },
+  { id: '#69', name: '#69', price: 25, category: 'Regular Heroes' , description: "Cristoforo Columbo — Roast Beef, Sopressata, Lioni Fresh Mozzarella, Italian Sausage, & Stuffed Mushroom" },
+  { id: '#70', name: '#70', price: 18, category: 'Regular Heroes' , description: "Giovanni Caboto — Chicken Cutlet, Provolone, Balsamic Vinegar, Roasted Peppers, Salt & Pepper" },
+  { id: '#71', name: '#71', price: 20, category: 'Regular Heroes' , description: "Marty Golden — Chicken Cutlet, Lioni Fresh Mozzarella, Roasted Peppers, Balsamic Vinegar" },
+  { id: '#72', name: '#72', price: 16, category: 'Regular Heroes' , description: "Michael Angelo — Ham Cappy, Lioni Fresh Mozzarella, Lettuce , Tomato, Olive Oil, Salt & Pepper" },
+  { id: '#73', name: '#73', price: 18, category: 'Regular Heroes' , description: "Rudolph Valentino — Hot Sopressata, Jalapeno Cheese, Hot Stuffed Pepper, And A Dash Of Hot Sauce" },
+  { id: '#74', name: '#74', price: 16, category: 'Regular Heroes' , description: "Martin Scorcese (Martin Scorsese) — Italian Sausage- Sweet Or Hot And Melted White American Cheese" },
+  { id: '#75', name: '#75', price: 18, category: 'Regular Heroes' , description: "Mike Eruzione — Oven Gold Turkey, Fried Eggplant And Yellow American Cheese" },
+  { id: '#76', name: '#76', price: 21, category: 'Regular Heroes' , description: "Bobby Darin — Roast Beef, Sopressata, White American Cheese And Gardenia Salad" },
+  { id: '#77', name: '#77', price: 16, category: 'Regular Heroes' , description: "Frankie Laine — Honey Turkey, Munster Cheese And Bbq Sauce" },
+  { id: '#78', name: '#78', price: 20, category: 'Regular Heroes' , description: "Joe Paterno — Grilled Chicken, Lioni Fresh Mozzarella, Fried Eggplant & Honey Mustard" },
+  { id: '#79', name: '#79', price: 15, category: 'Regular Heroes' , description: "Francis Ford Coppola — Fried Meat Balls, Lettuce, Vinegar, Salt & Pepper" },
+  { id: '#80', name: '#80', price: 22, category: 'Regular Heroes' , description: "Joseph Barbera — Steak (Thursdays Only ) With Leoni Fresh Mozzarella, Peppers & Onions" },
+  { id: '#81', name: '#81', price: 25, category: 'Regular Heroes' , description: "Jason Giambi — Prosciutto Di Parma, Pepper Ham, Salami, Swiss Cheese, Olive Oil & Oregano" },
+  { id: '#82', name: '#82', price: 18, category: 'Regular Heroes' , description: "Primo Carnera — Pepperoni, Provolone Cheese, Mustard And Hot Or Sweet Stuffed Peppers" },
+  { id: '#83', name: '#83', price: 15, category: 'Regular Heroes' , description: "Ray Romano — Turkey, Shredded Lettuce, Tomato, Red Onion, Olive Oil, Vinegar, Salt & Pepper" },
+  { id: '#84', name: '#84', price: 16, category: 'Regular Heroes' , description: "Ernest and Julio Gallo — Roastpork, Muenster Cheese, Lettuce, Tomato, Salt & Pepper" },
+ { id: '#85', name: '#85', price: 20, category: 'Regular Heroes' , description: "Enrico Caruso — Meatballs, Fresh Ricotta, Grated Cheese, & Basil Mix" },
+  { id: '#86', name: '#86', price: 16, category: 'Regular Heroes' , description: "Ida Lupino — Mortadella, Provolone, Lettuce, Tomato, Olive Oil, Vinegar, Salt & Pepper" },
+  { id: '#87', name: '#87', price: 20, category: 'Regular Heroes' , description: "Connie Stevens — Shrimp Parmigiana (Fridays Only )" },
+  { id: '#88', name: '#88', price: 18, category: 'Regular Heroes' , description: "Bruno Sammartino — Fried Eggplant, Fresh Ricotta, Salt, Pepper, Basil & Sun-Dried Tomatoes" },
+  { id: '#89', name: '#89', price: 18, category: 'Regular Heroes' , description: "Steve Schirripa — Salami, Provolone, And Roasted Peppers" },
+  { id: '#90', name: '#90', price: 20, category: 'Regular Heroes' , description: "Tony LoBianco — Roast Beef, Stuffed Mushrooms, Lioni Fresh Mozzarella, Gravy, Salt & Pepper" },
+  { id: '#91', name: '#91', price: 18, category: 'Regular Heroes' , description: "Andre Bocelli (Andrea Bocelli) — Sweet Italian Sausage, Fresh Ricotta, Tomato Sauce & Romano Cheese" },
+  { id: '#92', name: '#92', price: 18, category: 'Regular Heroes' , description: "Willie Pep — Sopressata, White American Cheese And Mushroom Stuffing" },
+  { id: '#93', name: '#93', price: 18, category: 'Regular Heroes' , description: "Joey Fatone — Bologna, Pepperoni, Yellow American Cheese & Mustard" },
+  { id: '#94', name: '#94', price: 25, category: 'Regular Heroes' , description: "Mario Bartilomo (Maria Bartiromo) — Ham, Eggplant, Sopressata, White American, Lioni Fresh Mozzarella" },
+  { id: '#95', name: '#95', price: 23, category: 'Regular Heroes' , description: "Opie and Anthony — Chicken Cutlet, Hot Sopressata, Provolone, Hot Stuffed Peppers" },
+  { id: '#96', name: '#96', price: 20, category: 'Regular Heroes' , description: "Charloots Disalvo and Jack Vaccaro — Chicken Cutlet, Sausage, Melted White American, With Brown Gravy" },
+  { id: '#97', name: '#97', price: 19, category: 'Regular Heroes' , description: "Vito Antuofermo — Roast Beef, Ham, White American, Deli Mustard, And Honey Mustard" },
+  { id: '#98', name: '#98', price: 25, category: 'Regular Heroes' , description: "Guy Lombardo — Ham, Mortadella, Bologna, Lioni Fresh Mozzarella And Lioni’S Basil Mix" },
+  { id: '#99', name: '#99', price: 21, category: 'Regular Heroes' , description: "Chazz Palminteri — Milk Fed Veal Cutlet, Lioni Fresh Mozzarella, Topped With Bruschetta" },
+  { id: '#100', name: '#100', price: 18, category: 'Regular Heroes' , description: "Lee Mazzilli — Grilled Chicken, Melted White American, Topped With Mushroom Mix" },
+  { id: '#101', name: '#101', price: 20, category: 'Regular Heroes' , description: "San Gennaro — Sausage, Roast Pork, Lioni Fresh Mozzarella, And Basil Mix" },
+  { id: '#102', name: '#102', price: 25, category: 'Regular Heroes' , description: "Tony Siragusa — Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
+  { id: '#103', name: '#103', price: 23, category: 'Regular Heroes' , description: "Little Italy — Salami, Provolone, Mortadella, Sweet Capicola, Lettuce, Tomato, Oil And Vinegar" },
+  { id: '#375', name: '#375', price: 19, category: 'Regular Heroes' , description: "Joseph Graffagnino — Chicken Cutlet, Roast Beef, White American, Honey Mustard" },
+  { id: '#105', name: '#105', price: 18, category: 'Regular Heroes' , description: "John Travolta — Sopressata, Provolone, Balsamic Vinegar & Basil Mix" },
+  { id: '#106', name: '#106', price: 27, category: 'Regular Heroes' , description: "Lou Costello — Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Stuffed Peppers And Reggiano Cheese" },
+  { id: '#107', name: '#107', price: 25, category: 'Regular Heroes' , description: "Alan Alda — Roast Beef, Sopressata, Lioni Fresh Mozzarella, Muenster Cheese, And Bruschetta" },
+  { id: '#108', name: '#108', price: 28, category: 'Regular Heroes' , description: "Al Pacino — Chicken Cutlet, Ham, Balsamic Vinegar, Stuffed Peppers, Basil Mix, Lioni Fresh Mozzarella And White American" },
+  { id: '#109', name: '#109', price: 21, category: 'Regular Heroes' , description: "Arthur Mercante — Mortadella, Chicken Cutlet, Ham, Horseradish And Mayo" },
+  { id: '#110', name: '#110', price: 23, category: 'Regular Heroes' , description: "Angelo Dundee — Capicola, Prosciutto Di Parma, Olive Loaf, Lioni Fresh Mozzarella, Bruschetta, And A Drizzle Of Balsamic Vinegar" },
+  { id: '#111', name: '#111', price: 25, category: 'Regular Heroes' , description: "Leonardo DiCaprio — Eggplant, Roast Beef, Mozzarella, White American, Bruschetta, Sun-Dried Tomato, Stuffed Peppers, Balsamic Vinegar" },
+  { id: '#112', name: '#112', price: 20, category: 'Regular Heroes' , description: "Tami-Maurello — Ham, Roast Beef, Lioni Fresh Mozzarella And Honey Mustard" },
+  { id: '#113', name: '#113', price: 24, category: 'Regular Heroes' , description: "Dick Vitale — Ham, Roast Beef, White American Lioni Fresh Mozzarella, Bread Butter Pickles , Mayo And Horseradish Mix" },
+  { id: '#114', name: '#114', price: 22, category: 'Regular Heroes' , description: "Jimmy Valvano — Chicken Cutlet, Fried Peppers, Stuffed Peppers, Basil Mix And A Drizzle Of Balsamic Vinegar" },
+  { id: '#115', name: '#115', price: 29, category: 'Regular Heroes' , description: "Al Michaels — Prosciutto, Sweet Capicola, Ceasar Dressing, Stuffed Peppers, Marinated Sun-Dried Tomatoes, Romano Cheese, Mozzarella" },
+  { id: '#116', name: '#116', price: 25, category: 'Regular Heroes' , description: "Lou Ferrigno — Grilled Chicken, Prosciutto Di Parma, Sun-Dried Tomatoes, Lioni Fresh Mozzarella And Bruschetta" },
+  { id: '#117', name: '#117', price: 22, category: 'Regular Heroes' , description: "Peter Abbate — Prosciutto Di Parma, Lioni Fresh Mozzarella, And Lioni’S Basil Mix" },
+  { id: '#118', name: '#118', price: 25, category: 'Regular Heroes' , description: "Richard Conte — Chicken Cutlet, Roast Beef, Mortadella, Lioni Fresh Mozzarella And Basil Mix" },
+  { id: '#119', name: '#119', price: 29, category: 'Regular Heroes' , description: "Eddie Arcardo (Eddie Arcaro) — Chicken Cutlet, Salami, Ham, Olive Oil, Basil Mix, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Balsamic Vinegar" },
+  { id: '#120', name: '#120', price: 20, category: 'Regular Heroes' , description: "Arturo Toscani (Arturo Toscanini) — Fried Eggplant, Ham Capicola, Basil Mix, And Melted White American" },
+  { id: '#121', name: '#121', price: 22, category: 'Regular Heroes' , description: "John Basilone — Prosciutto Di Parma, Lioni Fresh Mozzarella And Bruschetta" },
+  { id: '#122', name: '#122', price: 24, category: 'Regular Heroes' , description: "Frank Capra — Prosciutto Di Parma, Fresh Ricotta, Lioni Fresh Mozzarella, And Sautéed Peppers" },
+  { id: '#123', name: '#123', price: 21, category: 'Regular Heroes' , description: "Marie Rossi — Chicken Cutlet, White American, Muffaletta And Sweet Stuffed Peppers" },
+  { id: '#124', name: '#124', price: 23, category: 'Regular Heroes' , description: "Charles Atlas — Fried Eggplant, Prosciutto Di Parma, Basil Mix, Lioni Fresh Mozzarella, Romano And Balsamic Vinegar" },
+  { id: '#125', name: '#125', price: 28, category: 'Regular Heroes' , description: "Tony Tantillo — Prosciutto Di Parma, Cappicola, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar" },
+  { id: '#126', name: '#126', price: 19, category: 'Regular Heroes' , description: "Tony Lazzeri — Fried Eggplant, Salami, Olive Oil And Lioni Fresh Mozzarella" },
+  { id: '#127', name: '#127', price: 21, category: 'Regular Heroes' , description: "Joe Piscopo — Fried Eggplant, Mortadella, Lioni Smoked Mozzarella, American White, Olive Oil, Salt, Pepper, And Oregano" },
+  { id: '#128', name: '#128', price: 25, category: 'Regular Heroes' , description: "Paul Malignaggi — Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar And Extra Virgin Olive Oil And Roasted Peppers" },
+  { id: '#129', name: '#129', price: 25, category: 'Regular Heroes' , description: "A Great Hero After 5 Singers - Frankie Laine, Don Cornel, Johnny Desmond, Vic Damone, Alan Dale — Veal, Meatball, And Eggplant Parmesan Hero (All Three) (Melted Mozzarella With Sauce)" },
+  { id: '#130', name: '#130', price: 20, category: 'Regular Heroes' , description: "Lioni's Brooklyn Italian Cheesesteak — Home Made Roastbeef, Onions, Prosciutto Di Parma, And White American Cheese Melted To Perfection" },
+  { id: '#131', name: '#131', price: 21, category: 'Regular Heroes' , description: "Dr Salvatore Pernice — Chicken Cutlet, Fried Eggplant, 10 Cheese Garlic Mix, And Basil Mix" },
+  { id: '#132', name: '#132', price: 27, category: 'Regular Heroes' , description: "Scott Baio — Prosciutto Di Parma, Sopressata, Banana Peppers, Drizzle Of Balsamic Vinegar, Lioni Fresh Mozzarella And Basil Mix" },
+  { id: '#133', name: '#133', price: 26, category: 'Regular Heroes' , description: "Ralph Branca — Cappy Ham, Capicola, Salami, Lioni Fresh Mozzarella, Lettuce, Tomato, Mayo, Olive Oil, Salt, Pepper & Onion And Stuffed Peppers" },
+  { id: '#134', name: '#134', price: 18, category: 'Regular Heroes' , description: "Martin Scorsese and Francis Ford Coppola — Chicken Cutlet, Lioni Fresh Mozzarella, Tomatoes, Red Onions, Garlic, Oregano, Salt & Pepper" },
+  { id: '#135', name: '#135', price: 21, category: 'Regular Heroes' , description: "Mike Francesa and Chris Russo — Veal Cutlet, Hot Or Sweet Stuffed Peppers, Lioni Fresh Mozzarella" },
+  { id: '#136', name: '#136', price: 23, category: 'Regular Heroes' , description: "The Chip — Ham, Grilled Chicken, Ceasar Dressing, Lioni Fresh Mozzarella, Melted American Cheese" },
+  { id: '#137', name: '#137', price: 25, category: 'Regular Heroes' , description: "Louis Campanelli (Sweet Lou) — Prosciutto Di Parma, Roast Beef, Lioni Fresh Mozzarella, Sun-Dried Tomatoes And Balsamic Vinegar" },
+  { id: '#138', name: '#138', price: 26, category: 'Regular Heroes' , description: "Lioni Brooklyn Hero — Veal Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Sweet Or Hot Peppers, Oil" },
+  { id: '#139', name: '#139', price: 25, category: 'Regular Heroes' , description: "Doo Wopper — Prosciutto Di Parma, Capicola, Sopressata, Lioni Fresh Mozzarella, Provlone, Brushcetta, And Balsamic Vinegar" },
+  { id: '#1A', name: '#1A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Giuseppe Sal Salzarullo — Mortadella, Lioni Smoked Mozzarella And Basil Mix" },
+  { id: '#2A', name: '#2A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Rita Hayworth — Hot Capitol, Lioni Smoked Mozzarella, Basil Mix, And Olive Oil" },
+  { id: '#3A', name: '#3A', price: 22, category: 'Smoked Mozzarella Heroes' , description: "Billy Martin — Prosciutto Di Parma, Lioni Smoked Mozzarella, Roasted Pepper And Oregano" },
+  { id: '#4A', name: '#4A', price: 16, category: 'Smoked Mozzarella Heroes' , description: "Mulberry Street — Roasted Turkey, Lioni Smoked Mozzarella, Olive Oil, Salt, Pepper And Oregano" },
+  { id: '#5A', name: '#5A', price: 20, category: 'Smoked Mozzarella Heroes' , description: "Bobby Frankie Avalon Fabian Forte — Ham, Salami, Lioni Smoked Mozzarella, Olive Oil, Oregano, And Pepper" },
+  { id: '#6A', name: '#6A', price: 19, category: 'Smoked Mozzarella Heroes' , description: "Willie Mosconi — Pepper Turkey, Lioni Smoked Mozzarella, Bruschetta, And Olive Oil" },
+  { id: '#7A', name: '#7A', price: 20, category: 'Smoked Mozzarella Heroes' , description: "Joe Garagiola — Chicken Cutlet, Lioni Smoked Mozzarella, Pesto Sauce, Oregano, Salt And Pepper" },
+  { id: '#8A', name: '#8A', price: 22, category: 'Smoked Mozzarella Heroes' , description: "Arturo Gatti — Grilled Chicken, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, With American Cheese ( Served Warm)" },
+  { id: '#9A', name: '#9A', price: 21, category: 'Smoked Mozzarella Heroes' , description: "Jon Bon Jovi — Cappy Ham, Sweet Sopressata, Lioni Smoked Mozzarella, Lettuce, Tomato, Olive Oil, Salt, Pepper And Oregano" },
+  { id: '#10A', name: '#10A', price: 16, category: 'Smoked Mozzarella Heroes' , description: "Bernadette Lazzara — Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Arugula, Olive Oil, Lettuce, Salt Pepper And Oregano" },
+  { id: '#11A', name: '#11A', price: 18, category: 'Smoked Mozzarella Heroes' , description: "Joe Pepitone — Lioni Smoked Mozaarella, Fried Eggplant, Roasted Peppers, Olive Oil, Balsamic Vinegar, Oregano, Salt And Pepper" },
+  { id: 'P1', name: 'P1', price: 24, category: '"P" Heroes', description: "Rosanna Scotto — Ham, Salami, Pepperoni, Soppressata, Fresh Mozzarella, Roasted Peppers" },
+  { id: 'P2', name: 'P2', price: 24, category: '"P" Heroes', description: "Joe Causi — Ham, Turkey, Roast Beef, Virginia Ham, Yellow American Cheese, Swiss Cheese, Lettuce, Tomato" },
+  { id: 'P3', name: 'P3', price: 19, category: '"P" Heroes', description: "Anthony Scire — Sausage & Peppers Topped With Melted White American Cheese & Tomato Sauce" },
+  { id: 'P4', name: 'P4', price: 20, category: '"P" Heroes', description: "Domenick Cama — Mortadella, Fresh Ricotta, Homemade Basil Mix, Grated Romano Cheese, Salt & Pepper, Olive Oil, All Toasted" },
+  { id: 'P5', name: 'P5', price: 24, category: '"P" Heroes', description: "Nicole Malliotakis — Roast Pork, Genoa Salami, Virginia Ham, Swiss Cheese, Lioni Smoked Mozzarella, Basil Mix, Deli Mustard, Sliced Pickles" },
+  { id: 'P6', name: 'P6', price: 24, category: '"P" Heroes', description: "Bill G — Prosciutto Parma, Lioni Fresh Mozzarella, Roasted Peppers, Extra Virgin Olive Oil, Balsamic Glaze" },
+  { id: 'P8', name: 'P8', price: 25, category: '"P" Heroes', description: "Chan Da Man — Prosciutto di Parma, Sharp Provolone, Roasted Peppers, Extra Virgin Olive Oil, Vinegar" },
 
   // Appetizers
-  { id: 'A1', name: '5 for $6', price: 6, category: 'Appetizers' },
   { id: 'A2', name: 'Side of Sauce', price: 2, category: 'Appetizers' },
   { id: 'A3', name: 'Rice Balls', price: 1.5, category: 'Appetizers' },
   { id: 'A4', name: 'Potato Croquettes', price: 1.5, category: 'Appetizers' },
@@ -249,154 +249,154 @@ const items = [
   { id: "PH_8", wheelPrices: { 3: 99, 4: 129 }, name: "Charlie Tuna", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tuna Salad, Shredded Iceberg Lettuce, Tomato, Sliced Onion, Salt & Pepper" },
   { id: "PH_9", name: "15th Ave Special", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Capicola, Genoa Salami, Pepper Ham, Lioni Fresh Mozzarella, Roasted Peppers & Extra Virgin Olive Oil" },
   { id: "PH_10", name: "Extravaganza", pricePerFoot: 75, category: "Party Heroes – Catering", description: "Veal Cutlets, Prosciutto Di Parma, Provolone, Sliced Banana Peppers, Shaved Reggiano, Lioni Fresh Mozzarella, Basil Mix, Sun-Dried Tomatoes, Olive Oil, Oregano, Salt & Pepper" },
-  { id: "PH_11", name: "#1", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Salami, Fresh Mozzarella, Olive Oil, Salt, Black Pepper And Oregano" },
-  { id: "PH_12", name: "#2", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Olive Oil And Black Pepper" },
-  { id: "PH_13", name: "#3", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Lioni Fresh Mozzarella, Basil, Sun-Dried Tomatoes, Olive Oil, Salt And Black Pepper" },
-  { id: "PH_14", name: "#4", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Lioni Fresh Mozzarella, Tomato, Basil, Olive Oil, Salt And Pepper" },
-  { id: "PH_15", name: "#5", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Ham, Salami, Swiss Cheese, Olive Oil, And Basil Mix" },
-  { id: "PH_16", name: "#6", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Turkey, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Oregano, Black Pepper" },
-  { id: "PH_17", name: "#7", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sweet Capicola, Ham, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Vinegar, Olive Oil, Oregano, Salt And Black Pepper" },
-  { id: "PH_18", name: "#8", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Hot Capicola, Yellow American Cheese Or Jalapeño Cheese And A Hot Stuffed Pepper" },
-  { id: "PH_19", name: "#9", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Salami, Lioni Fresh Mozzarella , Roasted Peppers, Olive Oil, Salt And Black Pepper" },
-  { id: "PH_20", name: "#10", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mortadella, Lioni Fresh Mozzarella, Lettuce And Black Pepper" },
-  { id: "PH_21", name: "#11", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Roasted Peppers, Lioni Fresh Mozzarella, Green Pesto Sauce, A Drizzle Of Olive Oil And Black Pepper" },
-  { id: "PH_22", name: "#12", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Sweet Stuffed Peppers, Lettuce, Olive Oil, Salt And Black Pepper" },
-  { id: "PH_23", name: "#13", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Ham, Bologna, White American Cheese, Lettuce, Mayo and Tomatoes" },
-  { id: "PH_24", name: "#14", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Hot Or Sweet Capicola, Lioni Fresh Mozzarella, Tomatoes, Fresh Basil, Oregano, Olive Oil, Salt And Black Pepper" },
-  { id: "PH_25", name: "#15", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Honey Roasted Turkey, Lioni Fresh Mozzarella, Lettuce, Tomato, Vinegar, Olive Oil, Salt and Black Pepper" },
-  { id: "PH_26", name: "#16", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Roast Beef, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt and Black Pepper" },
-  { id: "PH_27", name: "#17", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Olive Loaf, Sopressata, White American, Lettuce And Mayo" },
-  { id: "PH_28", name: "#18", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Grilled Italian Sausage, Olive Oil, Vinegar, Lettuce, Salt, Black Pepper, And A Pinch Of Oregano" },
-  { id: "PH_29", name: "#19", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Roast Pork, Lioni Smoked Mozzarella, Olive Oil And Black Pepper" },
-  { id: "PH_30", name: "#20", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Pepper Ham, Swiss Cheese, Tomato And Mayo" },
-  { id: "PH_31", name: "#21", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Pesto Sauce, Olive Oil, And Black Pepper" },
-  { id: "PH_32", name: "#23", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Pepperoni, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil And Lettuce" },
-  { id: "PH_33", name: "#24", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Bologna, White American Cheese, Ham And Mustard" },
-  { id: "PH_34", name: "#25", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Hot Capicola, Salami, Pepperoni, Swiss, Provolone, Stuffed Peppers And Deli Mustard" },
-  { id: "PH_35", name: "#26", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Arugula And Balsamic Vinegar" },
-  { id: "PH_36", name: "#27", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Lioni Fresh Mozzarella, Tomatoes, Arugula, Basil, Olive Oil, Oregano, Salt and Pepper" },
-  { id: "PH_37", name: "#28", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Salami, Provolone, Arugula, Sun-Dried Tomatoes, Olive Oil, Oregano, And Pepper" },
-  { id: "PH_38", name: "#29 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Meatball Parm" },
-  { id: "PH_39", name: "#30", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Tomatoes, Olive Oil, Oregano, Salt And Fresh Basil" },
-  { id: "PH_40", name: "#31", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Sweet Capicola, Provolone, Lettuce, Tomatoes, Mustard And Mayo" },
-  { id: "PH_41", name: "#32", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Grilled Chicken, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Vinegar, Salt And Pepper" },
-  { id: "PH_42", name: "#33", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Sweet Or Hot Grilled Italian Sausage, And Bruschetta" },
-  { id: "PH_43", name: "#34", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Hot Italian Sausage, Bruschetta, And Lioni Fresh Mozzarella" },
-  { id: "PH_44", name: "#35 (Pan)", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Parm" },
-  { id: "PH_45", name: "#37", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Turkey, American Cheese, Tomatoes And Mustard" },
-  { id: "PH_46", name: "#38", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Bologna, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Pepper" },
-  { id: "PH_47", name: "#39", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tuna Fish, Lioni Fresh Mozzarella, Lettuce And Tomato" },
-  { id: "PH_48", name: "#40", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Italian Tuna Fish, Lettuce , Tomato, and Onions" },
-  { id: "PH_49", name: "#41 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Veal Parm" },
-  { id: "PH_50", name: "#42", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Hot Sopressata, Bruschetta And Lioni Fresh Mozzarella" },
-  { id: "PH_51", name: "#43", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Sopressata, Lioni Fresh Mozzarella And Red Pesto" },
-  { id: "PH_52", name: "#44", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Broccoli Rabe And Italian Sausage" },
-  { id: "PH_53", name: "#45", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Sicilian Salami, Swiss Cheese And Deli Mustard" },
-  { id: "PH_54", name: "#46", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sopressata (Hot Or Sweet) Ham, Provolone, Lettuce, Tomatoes, Oil And Vinegar" },
-  { id: "PH_55", name: "#47", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Bresaola, Arugula, Olive Oil, Shaved Reggiano, Pepper And Oregano" },
-  { id: "PH_56", name: "#48", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Sicilian Salami, Genoa Salami, And Lioni Fresh Mozzarella" },
-  { id: "PH_57", name: "#49 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sausage & Peppers" },
-  { id: "PH_58", name: "#50 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Hot Turkey, Lioni Fresh Mozzarella, And Gravy" },
-  { id: "PH_59", name: "#51", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Lioni Fresh Mozzarella, Arugula, And Roasted Peppers" },
-  { id: "PH_60", name: "#52 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Roast Beef, Lioni Fresh Mozzarella, and Brown Gravy" },
-  { id: "PH_61", name: "#53 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Eggplant Parm" },
-  { id: "PH_62", name: "#54 (Maestro)", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Breaded Chicken Cutlets, Melted Lioni Fresh Mozzarella, Bacon & Our Secret BBQ Sauce" },
-  { id: "PH_63", name: "#55", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Salami, Provolone, Shaved reggiano, Olive Oil, Salt & Pepper" },
-  { id: "PH_64", name: "#56", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Salami, Provolone, Olive Oil, Lettuce & Tomato" },
-  { id: "PH_65", name: "#57", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Honey Turkey, Ham Cappy, Lioni Fresh Mozzarella, Tomato, Olive Oil, Salt, Pepper & Oregano" },
-  { id: "PH_66", name: "#58", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mortadella With Pistachio, Fresh Ricotta, Salt & Pepper" },
-  { id: "PH_67", name: "#59", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Mortadella, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, Oregano" },
-  { id: "PH_68", name: "#60", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Fried Eggplant, Lioni Fresh Mozzarella, & Mushroom Stuffing" },
-  { id: "PH_69", name: "#61", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sicilian Salami, Ham Cappy, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, & Oregano" },
-  { id: "PH_70", name: "#62", pricePerFoot: 45, category: "Party Heroes – Catering", description: "1/2 and 1/2 is $40 Per Foot Chicken Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, and Basil Mix" },
-  { id: "PH_71", name: "#63", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Sopressata ,White American, Honey Mustard, Lettuce, Tomato, Gardenia Salad" },
-  { id: "PH_72", name: "#64", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sopressata, Roast Beef, White American & Balsamic Vinegar" },
-  { id: "PH_73", name: "#65", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Grilled Chicken, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
-  { id: "PH_74", name: "#66", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Chicken Cutlet, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
-  { id: "PH_75", name: "#67", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Roast Beef, White American Cheese, Lettuce, Tomato & Mayo" },
-  { id: "PH_76", name: "#68", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Turkey, Roast Beef, Jalapeño Cheese And Hot Sauce" },
-  { id: "PH_77", name: "#69", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Roast Beef, Sopressata, Lioni Fresh Mozzarella, Italian Sausage, & Stuffed Mushroom" },
-  { id: "PH_78", name: "#70", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Cutlet, Provolone, Balsamic Vinegar, Roasted Peppers, Salt & Pepper" },
-  { id: "PH_79", name: "#71", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Cutlet, Lioni Fresh Mozzarella, Roasted Peppers, Balsamic Vinegar" },
-  { id: "PH_80", name: "#72", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Ham Cappy, Lioni Fresh Mozzarella, Lettuce , Tomato, Olive Oil, Salt & Pepper" },
-  { id: "PH_81", name: "#73", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Hot Sopressata, Jalapeno Cheese, Hot Stuffed Pepper, And A Dash Of Hot Sauce" },
-  { id: "PH_82", name: "#74", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Italian Sausage- Sweet Or Hot And Melted White American Cheese" },
-  { id: "PH_83", name: "#75", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Oven Gold Turkey, Fried Eggplant And Yellow American Cheese" },
-  { id: "PH_84", name: "#76", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Roast Beef, Sopressata, White American Cheese And Gardenia Salad" },
-  { id: "PH_85", name: "#77", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Honey Turkey, Munster Cheese And Bbq Sauce" },
-  { id: "PH_86", name: "#78", pricePerFoot: 38, category: "Party Heroes – Catering", description: "Grilled Chicken, Lioni Fresh Mozzarella, Fried Eggplant & Honey Mustard" },
-  { id: "PH_87", name: "#79", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Fried Meat Balls, Lettuce, Vinegar, Salt & Pepper" },
-  { id: "PH_88", name: "#80 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Steak, Lioni Fresh Mozzarella, Peppers & Onions" },
-  { id: "PH_89", name: "#81", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Pepper Ham, Salami, Swiss Cheese, Olive Oil & Oregano" },
-  { id: "PH_90", name: "#82", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Pepperoni, Provolone Cheese, Mustard And Hot Or Sweet Stuffed Peppers" },
-  { id: "PH_91", name: "#83", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Turkey, Shredded Lettuce, Tomato, Red Onion, Olive Oil, Vinegar, Salt & Pepper" },
-  { id: "PH_92", name: "#84", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Roastpork, Muenster Cheese, Lettuce, Tomato, Salt & Pepper" },
-  { id: "PH_93", name: "#85", pricePerFoot: 32, category: "Party Heroes – Catering", description: "Meatballs, Fresh Ricotta, Grated Cheese, & Basil Mix" },
-  { id: "PH_94", name: "#86", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mortadella, Provolone, Lettuce, Tomato, Olive Oil, Vinegar, Salt & Pepper" },
-  { id: "PH_95", name: "#87 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Shrimp Parm" },
-  { id: "PH_96", name: "#88", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Fried Eggplant, Fresh Ricotta, Salt, Pepper, Basil & Sun-Dried Tomatoes" },
-  { id: "PH_97", name: "#89", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Salami, Provolone, And Roasted Peppers" },
-  { id: "PH_98", name: "#90 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Roast Beef, Stuffed Mushrooms, Lioni Fresh Mozzarella, Gravy, Salt & Pepper" },
-  { id: "PH_99", name: "#91", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Sweet Italian Sausage, Fresh Ricotta, Tomato Sauce & Romano Cheese" },
-  { id: "PH_100", name: "#92", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Sopressata, White American Cheese And Mushroom Stuffing" },
-  { id: "PH_101", name: "#93", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Bologna, Pepperoni, Yellow American Cheese & Mustard" },
-  { id: "PH_102", name: "#94", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Eggplant, Sopressata, White American, Lioni Fresh Mozzarella" },
-  { id: "PH_103", name: "#95", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Chicken Cutlet, Hot Sopressata, Provolone, Hot Stuffed Peppers" },
-  { id: "PH_104", name: "#96", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Chicken Cutlet, Sausage, Melted White American, With Brown Gravy" },
-  { id: "PH_105", name: "#97", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Roast Beef, Ham, White American, Deli Mustard, And Honey Mustard" },
-  { id: "PH_106", name: "#98", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Mortadella, Bologna, Lioni Fresh Mozzarella And Lioni’S Basil Mix" },
-  { id: "PH_107", name: "#99", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Milk Fed Veal Cutlet, Lioni Fresh Mozzarella, Topped With Bruschetta" },
-  { id: "PH_108", name: "#100", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Grilled Chicken, Melted White American, Topped With Mushroom Mix" },
-  { id: "PH_109", name: "#101", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sausage, Roast Pork, Lioni Fresh Mozzarella, And Basil Mix" },
-  { id: "PH_110", name: "#102", pricePerFoot: 33, category: "Party Heroes – Catering", description: "Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
-  { id: "PH_111", name: "#103", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
-  { id: "PH_112", name: "#104 (375)", pricePerFoot: 38, category: "Party Heroes – Catering", description: "Chicken Cutlet, Roast Beef, White American, Honey Mustard" },
-  { id: "PH_113", name: "#105", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sopressata, Provolone, Balsamic Vinegar & Basil Mix" },
-  { id: "PH_114", name: "#106", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Stuffed Peppers And Reggiano Cheese" },
-  { id: "PH_115", name: "#107", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Roast Beef, Sopressata, Lioni Fresh Mozzarella, Muenster Cheese, And Bruschetta" },
-  { id: "PH_116", name: "#108", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Chicken Cutlet, Ham, Balsamic Vinegar, Stuffed Peppers, Basil Mix, Lioni Fresh Mozzarella And White American" },
-  { id: "PH_117", name: "#109", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Mortadella, Chicken Cutlet, Ham, Horseradish And Mayo" },
-  { id: "PH_118", name: "#110", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Capicola, Prosciutto Di Parma, Olive Loaf, Lioni Fresh Mozzarella, Bruschetta, And A Drizzle Of Balsamic Vinegar" },
-  { id: "PH_119", name: "#111", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Fried Eggplant, Roast Beef, Lioni Fresh Mozzarella, White American, Bruschetta, Sun-Dried Tomato, Stuffed Peppers And A Drizzle Of Balsamic Vinegar" },
-  { id: "PH_120", name: "#112", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Roast Beef, Lioni Fresh Mozzarella And Honey Mustard" },
-  { id: "PH_121", name: "#113", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Roast Beef, White American Lioni Fresh Mozzarella, Pickles, Mayo And Horseradish Mix" },
-  { id: "PH_122", name: "#114", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Cutlet, Fried Peppers, Stuffed Peppers, Basil Mix And A Drizzle Of Balsamic Vinegar" },
-  { id: "PH_123", name: "#115", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Sweet Capicola, Ceasar Dressing, Stuffed Peppers, Marinated Sun-Dried Tomatoes, Romano Cheese And Lioni Fresh Mozzarella" },
-  { id: "PH_124", name: "#116", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Grilled Chicken, Prosciutto Di Parma, Sun-Dried Tomatoes, Lioni Fresh Mozzarella And Bruschetta" },
-  { id: "PH_125", name: "#117", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, And Lioni’S Basil Mix" },
-  { id: "PH_126", name: "#118", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Chicken Cutlet, Roast Beef, Mortadella, Lioni Fresh Mozzarella And Basil Mix" },
-  { id: "PH_127", name: "#119", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Chicken Cutlet, Salami, Ham, Olive Oil, Basil Mix, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, And A Drizzle Of Balsamic Vinegar" },
-  { id: "PH_128", name: "#120", pricePerFoot: 33, category: "Party Heroes – Catering", description: "Fried Eggplant, Ham Capicola, Basil Mix, And Melted White American" },
-  { id: "PH_129", name: "#121", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella And Bruschetta" },
-  { id: "PH_130", name: "#122", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Fresh Ricotta, Lioni Fresh Mozzarella, And Sautéed Peppers" },
-  { id: "PH_131", name: "#123", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Chicken Cutlet, White American, Muffaletta And Sweet Stuffed Peppers" },
-  { id: "PH_132", name: "#124", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Fried Eggplant, Prosciutto Di Parma, Basil Mix, Lioni Fresh Mozzarella, Romano And A Drizzle Of Balsamic Vinegar" },
-  { id: "PH_133", name: "#125", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Cappicola, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar" },
-  { id: "PH_134", name: "#126", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Fried Eggplant, Salami, Olive Oil And Lioni Fresh Mozzarella" },
-  { id: "PH_135", name: "#127", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Fried Eggplant, Mortadella, Lioni Smoked Mozzarella, American White, Olive Oil, Salt, Pepper, And Oregano" },
-  { id: "PH_136", name: "#128", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar And Extra Virgin Olive Oil And Roasted Peppers" },
-  { id: "PH_137", name: "#129 (Pan)", pricePerFoot: 60, category: "Party Heroes – Catering", description: "Veal, Meatball, And Eggplant Parmesan Hero (All Three) (Melted Mozzarella With Sauce)" },
-  { id: "PH_138", name: "#130", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Home Made Roastbeef, Onions, Prosciutto Di Parma, And White American Cheese Melted To Perfection" },
-  { id: "PH_139", name: "#131", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Chicken Cutlet, Fried Eggplant, 10 Cheese Garlic Mix, And Basil Mix" },
-  { id: "PH_140", name: "#132", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Sopressata, Banana Peppers, Drizzle Of Balsamic Vinegar, Lioni Fresh Mozzarella And Basil Mix" },
-  { id: "PH_141", name: "#133", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Cappy Ham, Capicola, Salami, Lioni Fresh Mozzarella, Lettuce, Tomato, Mayo, Olive Oil, Salt, Pepper & Onion And Stuffed Peppers" },
-  { id: "PH_142", name: "#134", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Cutlet, Lioni Fresh Mozzarella, Tomatoes, Red Onions, Garlic, Oregano, Salt & Pepper" },
-  { id: "PH_143", name: "#135", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Veal Cutlet, Hot Or Sweet Stuffed Peppers, Lioni Fresh Mozzarella" },
-  { id: "PH_144", name: "#136", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Ham, Grilled Chicken, Ceasar Dressing, Lioni Fresh Mozzarella, Melted American Cheese" },
-  { id: "PH_145", name: "#137", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Roast Beef, Lioni Fresh Mozzarella, Sun-Dried Tomatoes And Balsamic Vinegar" },
-  { id: "PH_146", name: "#138", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Veal Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Sweet Or Hot Peppers, Oil" },
-  { id: "PH_147", name: "#139", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Capicola, Sopressata, Lioni Fresh Mozzarella, Provlone, Brushcetta, And Balsamic Vinegar" },
-  { id: "PH_148", name: "#1A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Mortadella, Lioni Smoked Mozzarella And Basil Mix" },
-  { id: "PH_149", name: "#2A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Hot Capitol, Lioni Smoked Mozzarella, Basil Mix, And Olive Oil" },
-  { id: "PH_150", name: "#3A", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Lioni Smoked Mozzarella, Roasted Pepper And Oregano" },
-  { id: "PH_151", name: "#4A", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Roasted Turkey, Lioni Smoked Mozzarella, Olive Oil, Salt, Pepper And Oregano" },
-  { id: "PH_152", name: "#5A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Ham, Salami, Lioni Smoked Mozzarella, Olive Oil, Oregano, And Pepper" },
-  { id: "PH_153", name: "#6A", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Pepper Turkey, Lioni Smoked Mozzarella, Bruschetta, And Olive Oil" },
-  { id: "PH_154", name: "#7A", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Chicken Cutlet, Lioni Smoked Mozzarella, Pesto Sauce, Oregano, Salt And Pepper" },
-  { id: "PH_155", name: "#8A", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Grilled Chicken, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, With American Cheese" },
-  { id: "PH_156", name: "#9A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Cappy Ham, Sweet Sopressata, Lioni Smoked Mozzarella, Lettuce, Tomato, Olive Oil, Salt, Pepper And Oregano" },
-  { id: "PH_157", name: "#10A", pricePerFoot: 26, category: "Party Heroes – Catering", description: "Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Arugula, Olive Oil, Lettuce, Salt Pepper And Oregano" },
-  { id: "PH_158", name: "#11A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Lioni Smoked Mozaarella, Fried Eggplant, Roasted Peppers, Olive Oil, Balsamic Vinegar, Oregano, Salt And Pepper" },
+  { id: "PH_11", name: "#1", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Frank Sinatra — Salami, Fresh Mozzarella, Olive Oil, Salt, Black Pepper And Oregano" },
+  { id: "PH_12", name: "#2", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Dean Martin — Prosciutto Di Parma, Lioni Fresh Mozzarella, Olive Oil And Black Pepper" },
+  { id: "PH_13", name: "#3", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Perry Como — Ham, Lioni Fresh Mozzarella, Basil, Sun-Dried Tomatoes, Olive Oil, Salt And Black Pepper" },
+  { id: "PH_14", name: "#4", pricePerFoot: 25, category: "Party Heroes – Catering", description: "The Italiano — Lioni Fresh Mozzarella, Tomato, Basil, Olive Oil, Salt And Pepper" },
+  { id: "PH_15", name: "#5", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Michael Angarano — Ham, Salami, Swiss Cheese, Olive Oil, And Basil Mix" },
+  { id: "PH_16", name: "#6", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Joe DiMaggio — Turkey, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Oregano, Black Pepper" },
+  { id: "PH_17", name: "#7", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Rocky Marciano — Sweet Capicola, Ham, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, Vinegar, Olive Oil, Oregano, Salt And Black Pepper" },
+  { id: "PH_18", name: "#8", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Bensonhurst Special — Hot Capicola, Yellow American Cheese Or Jalapeño Cheese And A Hot Stuffed Pepper" },
+  { id: "PH_19", name: "#9", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Jerry Ferrara — Salami, Lioni Fresh Mozzarella , Roasted Peppers, Olive Oil, Salt And Black Pepper" },
+  { id: "PH_20", name: "#10", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mario Lanza — Mortadella, Lioni Fresh Mozzarella, Lettuce And Black Pepper" },
+  { id: "PH_21", name: "#11", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Vince Lombardi — Roasted Peppers, Lioni Fresh Mozzarella, Green Pesto Sauce, A Drizzle Of Olive Oil And Black Pepper" },
+  { id: "PH_22", name: "#12", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Sophia Loren — Prosciutto Di Parma, Lioni Fresh Mozzarella, Sweet Stuffed Peppers, Lettuce, Olive Oil, Salt And Black Pepper" },
+  { id: "PH_23", name: "#13", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Yogi Berra — Ham, Bologna, White American Cheese, Lettuce, Mayo and Tomatoes" },
+  { id: "PH_24", name: "#14", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Alfonso Supremo — Hot Or Sweet Capicola, Lioni Fresh Mozzarella, Tomatoes, Fresh Basil, Oregano, Olive Oil, Salt And Black Pepper" },
+  { id: "PH_25", name: "#15", pricePerFoot: 29, category: "Party Heroes – Catering", description: "My Italian Honey — Honey Roasted Turkey, Lioni Fresh Mozzarella, Lettuce, Tomato, Vinegar, Olive Oil, Salt and Black Pepper" },
+  { id: "PH_26", name: "#16", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Phil Rizzutto (Phil Rizzuto) — Roast Beef, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt and Black Pepper" },
+  { id: "PH_27", name: "#17", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Vinny Testaverde — Olive Loaf, Sopressata, White American, Lettuce And Mayo" },
+  { id: "PH_28", name: "#18", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Joe Torre — Grilled Italian Sausage, Olive Oil, Vinegar, Lettuce, Salt, Black Pepper, And A Pinch Of Oregano" },
+  { id: "PH_29", name: "#19", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mike Piazza — Roast Pork, Lioni Smoked Mozzarella, Olive Oil And Black Pepper" },
+  { id: "PH_30", name: "#20", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Robert De Niro — Pepper Ham, Swiss Cheese, Tomato And Mayo" },
+  { id: "PH_31", name: "#21", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Jerry Vale — Prosciutto Di Parma, Lioni Fresh Mozzarella, Pesto Sauce, Olive Oil, And Black Pepper" },
+  { id: "PH_32", name: "#23", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Ernest Borgnine — Pepperoni, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil And Lettuce" },
+  { id: "PH_33", name: "#24", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Jimmy Durante — Bologna, White American Cheese, Ham And Mustard" },
+  { id: "PH_34", name: "#25", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Louie Prima (Louis Prima) — Hot Capicola, Salami, Pepperoni, Swiss, Provolone, Stuffed Peppers And Deli Mustard" },
+  { id: "PH_35", name: "#26", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Connie Francis — Prosciutto Di Parma, Lioni Fresh Mozzarella, Arugula And Balsamic Vinegar" },
+  { id: "PH_36", name: "#27", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Gina Lollobrigida — Lioni Fresh Mozzarella, Tomatoes, Arugula, Basil, Olive Oil, Oregano, Salt and Pepper" },
+  { id: "PH_37", name: "#28", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Anna Magnani — Salami, Provolone, Arugula, Sun-Dried Tomatoes, Olive Oil, Oregano, And Pepper" },
+  { id: "PH_38", name: "#29 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Pavarotti — Meatball Parm" },
+  { id: "PH_39", name: "#30", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Tommy Lasorda — Prosciutto Di Parma, Lioni Fresh Mozzarella, Tomatoes, Olive Oil, Oregano, Salt And Fresh Basil" },
+  { id: "PH_40", name: "#31", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Joe Montana — Sweet Capicola, Provolone, Lettuce, Tomatoes, Mustard And Mayo" },
+  { id: "PH_41", name: "#32", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Dan Marino — Grilled Chicken, Lioni Fresh Mozzarella, Roasted Peppers, Olive Oil, Vinegar, Salt And Pepper" },
+  { id: "PH_42", name: "#33", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Tony Bennett — Sweet Or Hot Grilled Italian Sausage, And Bruschetta" },
+  { id: "PH_43", name: "#34", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Rocky Graziano — Hot Italian Sausage, Bruschetta, And Lioni Fresh Mozzarella" },
+  { id: "PH_44", name: "#35 (Pan)", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Mario Andretti — Chicken Parm" },
+  { id: "PH_45", name: "#37", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Lou Carnesecca — Turkey, American Cheese, Tomatoes And Mustard" },
+  { id: "PH_46", name: "#38", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Annette Funicello and Frankie Avalon — Bologna, Lioni Fresh Mozzarella, Lettuce, Mayo, Salt And Pepper" },
+  { id: "PH_47", name: "#39", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Bill Gallo — Tuna Fish, Lioni Fresh Mozzarella, Lettuce And Tomato" },
+  { id: "PH_48", name: "#40", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Joe Pesci — Italian Tuna Fish, Lettuce , Tomato, and Onions" },
+  { id: "PH_49", name: "#41 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Nonna and Nonno — Veal Parm" },
+  { id: "PH_50", name: "#42", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Al Martino — Hot Sopressata, Bruschetta And Lioni Fresh Mozzarella" },
+  { id: "PH_51", name: "#43", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Vic Damone — Sopressata, Lioni Fresh Mozzarella And Red Pesto" },
+  { id: "PH_52", name: "#44", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Paul Sorvino — Broccoli Rabe And Italian Sausage" },
+  { id: "PH_53", name: "#45", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Pat Cooper — Sicilian Salami, Swiss Cheese And Deli Mustard" },
+  { id: "PH_54", name: "#46", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Dom DeLuise — Sopressata (Hot Or Sweet) Ham, Provolone, Lettuce, Tomatoes, Oil And Vinegar" },
+  { id: "PH_55", name: "#47", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Leonardo Da Vinci — Bresaola, Arugula, Olive Oil, Shaved Reggiano, Pepper And Oregano" },
+  { id: "PH_56", name: "#48", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Don Amici — Sicilian Salami, Genoa Salami, And Lioni Fresh Mozzarella" },
+  { id: "PH_57", name: "#49 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Sylvester Stallone — Sausage & Peppers" },
+  { id: "PH_58", name: "#50 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Jake La Motta — Hot Turkey, Lioni Fresh Mozzarella, And Gravy" },
+  { id: "PH_59", name: "#51", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Lou Monte — Lioni Fresh Mozzarella, Arugula, And Roasted Peppers" },
+  { id: "PH_60", name: "#52 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Lee Lacocca (Lee Iacocca) — Roast Beef, Lioni Fresh Mozzarella, and Brown Gravy" },
+  { id: "PH_61", name: "#53 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Giovanni da Verrazano — Eggplant Parm" },
+  { id: "PH_62", name: "#54 (Maestro)", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Maestro — Breaded Chicken Cutlets, Melted Lioni Fresh Mozzarella, Bacon & Our Secret BBQ Sauce" },
+  { id: "PH_63", name: "#55", pricePerFoot: 30, category: "Party Heroes – Catering", description: "John Dispirito — Ham, Salami, Provolone, Shaved reggiano, Olive Oil, Salt & Pepper" },
+  { id: "PH_64", name: "#56", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Vinny Vella — Salami, Provolone, Olive Oil, Lettuce & Tomato" },
+  { id: "PH_65", name: "#57", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Vincent Gardenia — Honey Turkey, Ham Cappy, Lioni Fresh Mozzarella, Tomato, Olive Oil, Salt, Pepper & Oregano" },
+  { id: "PH_66", name: "#58", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Teddy Randazzo — Mortadella With Pistachio, Fresh Ricotta, Salt & Pepper" },
+  { id: "PH_67", name: "#59", pricePerFoot: 40, category: "Party Heroes – Catering", description: "John Franco — Prosciutto Di Parma, Mortadella, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, Oregano" },
+  { id: "PH_68", name: "#60", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Marisa Tomei — Fried Eggplant, Lioni Fresh Mozzarella, & Mushroom Stuffing" },
+  { id: "PH_69", name: "#61", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tony Danza — Sicilian Salami, Ham Cappy, Lioni Fresh Mozzarella, Olive Oil, Salt, Pepper, & Oregano" },
+  { id: "PH_70", name: "#62", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Alyssa Milano — 1/2 and 1/2 is $40 Per Foot Chicken Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, and Basil Mix" },
+  { id: "PH_71", name: "#63", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Danny DeVito — Ham, Sopressata ,White American, Honey Mustard, Lettuce, Tomato, Gardenia Salad" },
+  { id: "PH_72", name: "#64", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Frankie Valli — Sopressata, Roast Beef, White American & Balsamic Vinegar" },
+  { id: "PH_73", name: "#65", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Danny Aiello — Grilled Chicken, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
+  { id: "PH_74", name: "#66", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Marco Polo — Chicken Cutlet, Broccoli Rabe, Lioni Fresh Mozzarella, Olive Oil, Salt & Pepper" },
+  { id: "PH_75", name: "#67", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Amerigo Vespucci — Roast Beef, White American Cheese, Lettuce, Tomato & Mayo" },
+  { id: "PH_76", name: "#68", pricePerFoot: 25, category: "Party Heroes – Catering", description: "William Paca — Turkey, Roast Beef, Jalapeño Cheese And Hot Sauce" },
+  { id: "PH_77", name: "#69", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Cristoforo Columbo — Roast Beef, Sopressata, Lioni Fresh Mozzarella, Italian Sausage, & Stuffed Mushroom" },
+  { id: "PH_78", name: "#70", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Giovanni Caboto — Chicken Cutlet, Provolone, Balsamic Vinegar, Roasted Peppers, Salt & Pepper" },
+  { id: "PH_79", name: "#71", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Marty Golden — Chicken Cutlet, Lioni Fresh Mozzarella, Roasted Peppers, Balsamic Vinegar" },
+  { id: "PH_80", name: "#72", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Michael Angelo — Ham Cappy, Lioni Fresh Mozzarella, Lettuce , Tomato, Olive Oil, Salt & Pepper" },
+  { id: "PH_81", name: "#73", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Rudolph Valentino — Hot Sopressata, Jalapeno Cheese, Hot Stuffed Pepper, And A Dash Of Hot Sauce" },
+  { id: "PH_82", name: "#74", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Martin Scorcese (Martin Scorsese) — Italian Sausage- Sweet Or Hot And Melted White American Cheese" },
+  { id: "PH_83", name: "#75", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Mike Eruzione — Oven Gold Turkey, Fried Eggplant And Yellow American Cheese" },
+  { id: "PH_84", name: "#76", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Bobby Darin — Roast Beef, Sopressata, White American Cheese And Gardenia Salad" },
+  { id: "PH_85", name: "#77", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Frankie Laine — Honey Turkey, Munster Cheese And Bbq Sauce" },
+  { id: "PH_86", name: "#78", pricePerFoot: 38, category: "Party Heroes – Catering", description: "Joe Paterno — Grilled Chicken, Lioni Fresh Mozzarella, Fried Eggplant & Honey Mustard" },
+  { id: "PH_87", name: "#79", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Francis Ford Coppola — Fried Meat Balls, Lettuce, Vinegar, Salt & Pepper" },
+  { id: "PH_88", name: "#80 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Joseph Barbera — Steak, Lioni Fresh Mozzarella, Peppers & Onions" },
+  { id: "PH_89", name: "#81", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Jason Giambi — Prosciutto Di Parma, Pepper Ham, Salami, Swiss Cheese, Olive Oil & Oregano" },
+  { id: "PH_90", name: "#82", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Primo Carnera — Pepperoni, Provolone Cheese, Mustard And Hot Or Sweet Stuffed Peppers" },
+  { id: "PH_91", name: "#83", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Ray Romano — Turkey, Shredded Lettuce, Tomato, Red Onion, Olive Oil, Vinegar, Salt & Pepper" },
+  { id: "PH_92", name: "#84", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Ernest and Julio Gallo — Roastpork, Muenster Cheese, Lettuce, Tomato, Salt & Pepper" },
+  { id: "PH_93", name: "#85", pricePerFoot: 32, category: "Party Heroes – Catering", description: "Enrico Caruso — Meatballs, Fresh Ricotta, Grated Cheese, & Basil Mix" },
+  { id: "PH_94", name: "#86", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Ida Lupino — Mortadella, Provolone, Lettuce, Tomato, Olive Oil, Vinegar, Salt & Pepper" },
+  { id: "PH_95", name: "#87 (Pan)", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Connie Stevens — Shrimp Parm" },
+  { id: "PH_96", name: "#88", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Bruno Sammartino — Fried Eggplant, Fresh Ricotta, Salt, Pepper, Basil & Sun-Dried Tomatoes" },
+  { id: "PH_97", name: "#89", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Steve Schirripa — Salami, Provolone, And Roasted Peppers" },
+  { id: "PH_98", name: "#90 (Pan)", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tony LoBianco — Roast Beef, Stuffed Mushrooms, Lioni Fresh Mozzarella, Gravy, Salt & Pepper" },
+  { id: "PH_99", name: "#91", pricePerFoot: 28, category: "Party Heroes – Catering", description: "Andre Bocelli (Andrea Bocelli) — Sweet Italian Sausage, Fresh Ricotta, Tomato Sauce & Romano Cheese" },
+  { id: "PH_100", name: "#92", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Willie Pep — Sopressata, White American Cheese And Mushroom Stuffing" },
+  { id: "PH_101", name: "#93", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Joey Fatone — Bologna, Pepperoni, Yellow American Cheese & Mustard" },
+  { id: "PH_102", name: "#94", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Mario Bartilomo (Maria Bartiromo) — Ham, Eggplant, Sopressata, White American, Lioni Fresh Mozzarella" },
+  { id: "PH_103", name: "#95", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Opie and Anthony — Chicken Cutlet, Hot Sopressata, Provolone, Hot Stuffed Peppers" },
+  { id: "PH_104", name: "#96", pricePerFoot: 39, category: "Party Heroes – Catering", description: "Charloots Disalvo and Jack Vaccaro — Chicken Cutlet, Sausage, Melted White American, With Brown Gravy" },
+  { id: "PH_105", name: "#97", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Vito Antuofermo — Roast Beef, Ham, White American, Deli Mustard, And Honey Mustard" },
+  { id: "PH_106", name: "#98", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Guy Lombardo — Ham, Mortadella, Bologna, Lioni Fresh Mozzarella And Lioni’S Basil Mix" },
+  { id: "PH_107", name: "#99", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Chazz Palminteri — Milk Fed Veal Cutlet, Lioni Fresh Mozzarella, Topped With Bruschetta" },
+  { id: "PH_108", name: "#100", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Lee Mazzilli — Grilled Chicken, Melted White American, Topped With Mushroom Mix" },
+  { id: "PH_109", name: "#101", pricePerFoot: 30, category: "Party Heroes – Catering", description: "San Gennaro — Sausage, Roast Pork, Lioni Fresh Mozzarella, And Basil Mix" },
+  { id: "PH_110", name: "#102", pricePerFoot: 33, category: "Party Heroes – Catering", description: "Tony Siragusa — Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
+  { id: "PH_111", name: "#103", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Little Italy — Sicilian Salami, Genoa Salami, Ham, Lioni Fresh Mozzarella, & Hot Or Sweet Stuffed Peppers" },
+  { id: "PH_112", name: "#104 (375)", pricePerFoot: 38, category: "Party Heroes – Catering", description: "Joseph Graffagnino — Chicken Cutlet, Roast Beef, White American, Honey Mustard" },
+  { id: "PH_113", name: "#105", pricePerFoot: 30, category: "Party Heroes – Catering", description: "John Travolta — Sopressata, Provolone, Balsamic Vinegar & Basil Mix" },
+  { id: "PH_114", name: "#106", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Lou Costello — Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Stuffed Peppers And Reggiano Cheese" },
+  { id: "PH_115", name: "#107", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Alan Alda — Roast Beef, Sopressata, Lioni Fresh Mozzarella, Muenster Cheese, And Bruschetta" },
+  { id: "PH_116", name: "#108", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Al Pacino — Chicken Cutlet, Ham, Balsamic Vinegar, Stuffed Peppers, Basil Mix, Lioni Fresh Mozzarella And White American" },
+  { id: "PH_117", name: "#109", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Arthur Mercante — Mortadella, Chicken Cutlet, Ham, Horseradish And Mayo" },
+  { id: "PH_118", name: "#110", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Angelo Dundee — Capicola, Prosciutto Di Parma, Olive Loaf, Lioni Fresh Mozzarella, Bruschetta, And A Drizzle Of Balsamic Vinegar" },
+  { id: "PH_119", name: "#111", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Leonardo DiCaprio — Fried Eggplant, Roast Beef, Lioni Fresh Mozzarella, White American, Bruschetta, Sun-Dried Tomato, Stuffed Peppers And A Drizzle Of Balsamic Vinegar" },
+  { id: "PH_120", name: "#112", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tami-Maurello — Ham, Roast Beef, Lioni Fresh Mozzarella And Honey Mustard" },
+  { id: "PH_121", name: "#113", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Dick Vitale — Ham, Roast Beef, White American Lioni Fresh Mozzarella, Pickles, Mayo And Horseradish Mix" },
+  { id: "PH_122", name: "#114", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Jimmy Valvano — Chicken Cutlet, Fried Peppers, Stuffed Peppers, Basil Mix And A Drizzle Of Balsamic Vinegar" },
+  { id: "PH_123", name: "#115", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Al Michaels — Prosciutto Di Parma, Sweet Capicola, Ceasar Dressing, Stuffed Peppers, Marinated Sun-Dried Tomatoes, Romano Cheese And Lioni Fresh Mozzarella" },
+  { id: "PH_124", name: "#116", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Lou Ferrigno — Grilled Chicken, Prosciutto Di Parma, Sun-Dried Tomatoes, Lioni Fresh Mozzarella And Bruschetta" },
+  { id: "PH_125", name: "#117", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Peter Abbate — Prosciutto Di Parma, Lioni Fresh Mozzarella, And Lioni’S Basil Mix" },
+  { id: "PH_126", name: "#118", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Richard Conte — Chicken Cutlet, Roast Beef, Mortadella, Lioni Fresh Mozzarella And Basil Mix" },
+  { id: "PH_127", name: "#119", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Eddie Arcardo (Eddie Arcaro) — Chicken Cutlet, Salami, Ham, Olive Oil, Basil Mix, Lioni Fresh Mozzarella, Sun-Dried Tomatoes, And A Drizzle Of Balsamic Vinegar" },
+  { id: "PH_128", name: "#120", pricePerFoot: 33, category: "Party Heroes – Catering", description: "Arturo Toscani (Arturo Toscanini) — Fried Eggplant, Ham Capicola, Basil Mix, And Melted White American" },
+  { id: "PH_129", name: "#121", pricePerFoot: 40, category: "Party Heroes – Catering", description: "John Basilone — Prosciutto Di Parma, Lioni Fresh Mozzarella And Bruschetta" },
+  { id: "PH_130", name: "#122", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Frank Capra — Prosciutto Di Parma, Fresh Ricotta, Lioni Fresh Mozzarella, And Sautéed Peppers" },
+  { id: "PH_131", name: "#123", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Marie Rossi — Chicken Cutlet, White American, Muffaletta And Sweet Stuffed Peppers" },
+  { id: "PH_132", name: "#124", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Charles Atlas — Fried Eggplant, Prosciutto Di Parma, Basil Mix, Lioni Fresh Mozzarella, Romano And A Drizzle Of Balsamic Vinegar" },
+  { id: "PH_133", name: "#125", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Tony Tantillo — Prosciutto Di Parma, Cappicola, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar" },
+  { id: "PH_134", name: "#126", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Tony Lazzeri — Fried Eggplant, Salami, Olive Oil And Lioni Fresh Mozzarella" },
+  { id: "PH_135", name: "#127", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Joe Piscopo — Fried Eggplant, Mortadella, Lioni Smoked Mozzarella, American White, Olive Oil, Salt, Pepper, And Oregano" },
+  { id: "PH_136", name: "#128", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Paul Malignaggi — Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Balsamic Vinegar And Extra Virgin Olive Oil And Roasted Peppers" },
+  { id: "PH_137", name: "#129 (Pan)", pricePerFoot: 60, category: "Party Heroes – Catering", description: "A Great Hero After 5 Singers - Frankie Laine, Don Cornel, Johnny Desmond, Vic Damone, Alan Dale — Veal, Meatball, And Eggplant Parmesan Hero (All Three) (Melted Mozzarella With Sauce)" },
+  { id: "PH_138", name: "#130", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Lioni's Brooklyn Italian Cheesesteak — Home Made Roastbeef, Onions, Prosciutto Di Parma, And White American Cheese Melted To Perfection" },
+  { id: "PH_139", name: "#131", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Dr Salvatore Pernice — Chicken Cutlet, Fried Eggplant, 10 Cheese Garlic Mix, And Basil Mix" },
+  { id: "PH_140", name: "#132", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Scott Baio — Prosciutto Di Parma, Sopressata, Banana Peppers, Drizzle Of Balsamic Vinegar, Lioni Fresh Mozzarella And Basil Mix" },
+  { id: "PH_141", name: "#133", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Ralph Branca — Cappy Ham, Capicola, Salami, Lioni Fresh Mozzarella, Lettuce, Tomato, Mayo, Olive Oil, Salt, Pepper & Onion And Stuffed Peppers" },
+  { id: "PH_142", name: "#134", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Martin Scorsese and Francis Ford Coppola — Chicken Cutlet, Lioni Fresh Mozzarella, Tomatoes, Red Onions, Garlic, Oregano, Salt & Pepper" },
+  { id: "PH_143", name: "#135", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Mike Francesa and Chris Russo — Veal Cutlet, Hot Or Sweet Stuffed Peppers, Lioni Fresh Mozzarella" },
+  { id: "PH_144", name: "#136", pricePerFoot: 40, category: "Party Heroes – Catering", description: "The Chip — Ham, Grilled Chicken, Ceasar Dressing, Lioni Fresh Mozzarella, Melted American Cheese" },
+  { id: "PH_145", name: "#137", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Louis Campanelli (Sweet Lou) — Prosciutto Di Parma, Roast Beef, Lioni Fresh Mozzarella, Sun-Dried Tomatoes And Balsamic Vinegar" },
+  { id: "PH_146", name: "#138", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Lioni Brooklyn Hero — Veal Cutlet, Prosciutto Di Parma, Lioni Fresh Mozzarella, Basil Mix, Sweet Or Hot Peppers, Oil" },
+  { id: "PH_147", name: "#139", pricePerFoot: 45, category: "Party Heroes – Catering", description: "Doo Wopper — Prosciutto Di Parma, Capicola, Sopressata, Lioni Fresh Mozzarella, Provlone, Brushcetta, And Balsamic Vinegar" },
+  { id: "PH_148", name: "#1A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Giuseppe Sal Salzarullo — Mortadella, Lioni Smoked Mozzarella And Basil Mix" },
+  { id: "PH_149", name: "#2A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Rita Hayworth — Hot Capitol, Lioni Smoked Mozzarella, Basil Mix, And Olive Oil" },
+  { id: "PH_150", name: "#3A", pricePerFoot: 40, category: "Party Heroes – Catering", description: "Billy Martin — Prosciutto Di Parma, Lioni Smoked Mozzarella, Roasted Pepper And Oregano" },
+  { id: "PH_151", name: "#4A", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Mulberry Street — Roasted Turkey, Lioni Smoked Mozzarella, Olive Oil, Salt, Pepper And Oregano" },
+  { id: "PH_152", name: "#5A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Bobby Frankie Avalon Fabian Forte — Ham, Salami, Lioni Smoked Mozzarella, Olive Oil, Oregano, And Pepper" },
+  { id: "PH_153", name: "#6A", pricePerFoot: 29, category: "Party Heroes – Catering", description: "Willie Mosconi — Pepper Turkey, Lioni Smoked Mozzarella, Bruschetta, And Olive Oil" },
+  { id: "PH_154", name: "#7A", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Joe Garagiola — Chicken Cutlet, Lioni Smoked Mozzarella, Pesto Sauce, Oregano, Salt And Pepper" },
+  { id: "PH_155", name: "#8A", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Arturo Gatti — Grilled Chicken, Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, With American Cheese" },
+  { id: "PH_156", name: "#9A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Jon Bon Jovi — Cappy Ham, Sweet Sopressata, Lioni Smoked Mozzarella, Lettuce, Tomato, Olive Oil, Salt, Pepper And Oregano" },
+  { id: "PH_157", name: "#10A", pricePerFoot: 26, category: "Party Heroes – Catering", description: "Bernadette Lazzara — Lioni Smoked Mozzarella, Lioni Fresh Mozzarella, Arugula, Olive Oil, Lettuce, Salt Pepper And Oregano" },
+  { id: "PH_158", name: "#11A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Joe Pepitone — Lioni Smoked Mozaarella, Fried Eggplant, Roasted Peppers, Olive Oil, Balsamic Vinegar, Oregano, Salt And Pepper" },
 
 
   { id: "ML_1", name: "American", category: "Melody Lanes – Catering", smallPrice: 40, largePrice: 57, price: 40 },
@@ -479,7 +479,7 @@ const items = [
   {"id": "HF_20", "name": "Greek Pasta", "category": "Hot Food – Catering", "price": 65, "halfPrice": 65, "fullPrice": 125},
   {"id": "HF_21", "name": "Grilled Chicken", "category": "Hot Food – Catering", "price": 65, "halfPrice": 65, "fullPrice": 125, "poundPrice": 11},
   {"id": "HF_22", "name": "Grilled Vegetables", "category": "Hot Food – Catering", "price": 50, "halfPrice": 50, "fullPrice": 95, "poundPrice": 9},
-  {"id": "HF_23", "name": "Lasagna", "category": "Hot Food – Catering", "price": 65, "halfPrice": 65, "fullPrice": 125},
+  {"id": "HF_23", "name": "Lasagna", "category": "Hot Food – Catering", "price": 75, "halfPrice": 75, "fullPrice": 145},
   {"id": "HF_24", "name": "Linguini with Clams", "category": "Hot Food – Catering", "price": 95, "halfPrice": 95, "fullPrice": 190},
   {"id": "HF_25", "name": "Linguini with Oil", "category": "Hot Food – Catering", "price": 50, "halfPrice": 50, "fullPrice": 95},
   {"id": "HF_26", "name": "Mac N Cheese", "category": "Hot Food – Catering", "price": 25, "halfPrice": 25, "fullPrice": 50},
@@ -557,6 +557,7 @@ const addonCategories = [
       { name: 'Extra Fresh Basil', price: 1 },
       { name: 'Extra Giardiniera Salad', price: 2 },
       { name: 'Extra Lettuce', price: 0.5 },
+      { name: 'Extra Lettuce & Tomato', price: 1 },
       { name: 'Extra Muffuletta', price: 3 },
       { name: 'Extra Mushroom Mix', price: 3 },
       { name: 'Extra Pickles', price: 1 },
@@ -593,8 +594,8 @@ const specialCustomAddons = [
   { name: 'Grilled Chicken & Mozzarella', price: 16 },
   { name: 'Eggplant & Cheese', price: 14 },
   { name: 'Eggplant & Mozzarella', price: 15 },
-  { name: 'Prosciutto or Veal & Cheese', price: 20 },
-  { name: 'Prosciutto or Veal & Mozzarella', price: 24 },
+  { name: 'Prosciutto or Veal & Cheese', price: 18 },
+  { name: 'Prosciutto or Veal & Mozzarella', price: 19 },
   { name: 'Just Tuna (No Cheese)', price: 13 },
   { name: 'Just Grilled Veggies (No Cheese)', price: 13 },
   { name: 'Just Meat (No Cheese)', price: 14 },
@@ -603,7 +604,74 @@ const specialCustomAddons = [
 
 const categories = ['All', 'Regular Heroes', 'Smoked Mozzarella Heroes', '"P" Heroes', 'Chips', 'Bread Items', 'Appetizers', "Kid's Menu", 'Beverages', 'Desserts', 'Grocery Items', 'Milk', 'Party Heroes – Catering', 'Hot Food – Catering', 'Platters – Catering', 'Salads – Catering', 'Breakfast – Catering', 'Urban Air – Catering', 'Melody Lanes – Catering'];
 
+// Dependency-free PDF writer; coordinates are in points on US Letter.
+function downloadLioniInvoice(fields, rows, totals) {
+  const clean = v => String(v ?? '').replace(/[–—]/g, '-').replace(/×/g, 'x').replace(/[^\x20-\x7e]/g, '?');
+  const esc = v => clean(v).replace(/[\\()]/g, '\\$&');
+  const money = v => '$ ' + Number(v).toFixed(2);
+  const pages = [];
+  const lines = [];
+  rows.forEach(row => {
+    const words = clean(row.description).split(/\s+/).flatMap(w => w.match(/.{1,49}/g) || ['']);
+    let line = '';
+    const wrapped = [];
+    words.forEach(w => { if (line && (line + ' ' + w).length > 49) { wrapped.push(line); line = w; } else line += (line ? ' ' : '') + w; });
+    wrapped.push(line);
+    wrapped.forEach((description, i) => lines.push({ description, quantity: i ? '' : row.quantity, amount: i ? '' : money(row.amount) }));
+  });
+  const count = Math.max(1, Math.ceil(lines.length / 31));
+  for (let page = 0; page < count; page++) {
+    const ops = [];
+    const line = (x,y,x2,y2,w=0.7) => ops.push(`${w} w ${x} ${792-y} m ${x2} ${792-y2} l S`);
+    const rect = (x,y,w,h,fill=false) => ops.push(`${x} ${792-y-h} ${w} ${h} re ${fill?'f':'S'}`);
+    const widths = [[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584], [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584]];
+    const measure = (v,size,bold) => [...v].reduce((n,c)=>n+widths[bold?1:0][c.charCodeAt(0)-32]/1000*size,0);
+    const text = (v,x,y,width,size=9,bold=false,align='left',white=false) => {
+      let out=clean(v); while(size>6 && measure(out,size,bold)>width) size-=0.25;
+      if(measure(out,size,bold)>width){while(out.length && measure(out+'...',size,bold)>width)out=out.slice(0,-1);out+='...';}
+      const tw=measure(out,size,bold);
+      const tx=align==='center'?x+(width-tw)/2:align==='right'?x+width-tw:x;
+      ops.push(`${white?'1':'0'} g BT /${bold?'F2':'F1'} ${size} Tf 1 0 0 1 ${tx} ${792-y} Tm (${esc(out)}) Tj ET 0 g`);
+    };
+    ops.push('0 G 0 g 1.5 w'); rect(103.5,54.9,403.2,679.5);
+    ['BROOKLYN STYLE CATERING INC.','LIONIHEROES.COM','7803 15TH AVE, BROOKLYN, NY 11228','(718) 232-1411'].forEach((v,i)=>text(v,108,72+i*13,394,10,false,'center'));
+    line(104,123.3,506,123.3,1.5);
+    const field=(label,value,x,y,w)=>text(value||label,x,y,w,10,true,'center');
+    const date=fields.date?new Date(fields.date+'T12:00:00'):null;
+    const dateText=date?date.toLocaleDateString('en-US',{weekday:'long'})+' '+(date.getMonth()+1)+'/'+date.getDate()+'/'+date.getFullYear():'';
+    field('Name',fields.name,107,141,239);field('Date',dateText,349,141,153);
+    field('Address',fields.address,107,162,239);field('Phone Number',fields.phone,349,fields.phone2?154:162,153);
+    if(fields.phone2)field('',fields.phone2,349,168,153);
+    field('Time',fields.time,106,186,56);field('Room',fields.room,166,186,180);field('People',fields.people?fields.people+' People':'',349,186,153);
+    rect(104,194,402,13.5,true);
+    text('Quantity',106,204,56,9.5,true,'center',true);text('Description',166,204,276,9.5,true,'center',true);text('Amount',446,204,58,9.5,true,'center',true);
+    line(164.25,207.5,164.25,626,0.95);line(444.15,207.5,444.15,734,0.95);line(347.85,626,347.85,734,0.95);
+    for(let i=0;i<31;i++){
+      const y=207.5+i*13.5;line(104,y,506,y,0.95);
+      const row=lines[page*31+i];
+      if(row){text(row.quantity,106,y+10,56,9.5,false,'center');text(row.description,167,y+10,274,9.5);if(row.amount){text('$',448,y+10,8,9.5);text(Number(row.amount.slice(2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),458,y+10,45,9.5,false,'right');}}
+      else{text('$',448,y+10,8,9.5);text('-',458,y+10,45,9.5,false,'right');}
+    }
+    line(104,626,506,626,1.1);text('NOTE:',108,636,235,9.5,true);
+    if(page===count-1){
+      const notes=clean(fields.notes).match(/.{1,45}(?:\s|$)|.{1,45}/g)||[];
+      notes.slice(0,8).forEach((v,i)=>text(v,108,650+i*10,235,9.5));
+      totals.forEach(([label,value],i)=>{const y=626+i*(108/totals.length);line(444.15,y,506,y,0.95);text(label,351,y+10,89,9.5,true,'right');if(value==='EXEMPT'){text('EXEMPT',448,y+10,55,9.5,true,'center');}else if(value!==null){text('$',448,y+10,8,9.5);text(Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),458,y+10,45,9.5,i===totals.length-1,'right');}});
+    }else text('Continued on next page',108,650,235,9.5,true);
+    if(count>1)text(`Page ${page+1} of ${count}`,104,746,402,8,false,'center');
+    pages.push(ops.join('\n'));
+  }
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+  const kids=[];
+  pages.forEach(stream=>{const id=objects.length+1;kids.push(`${id} 0 R`);objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id+1} 0 R >>`);objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);});
+  objects[1]=`<< /Type /Pages /Count ${pages.length} /Kids [${kids.join(' ')}] >>`;
+  let pdf='%PDF-1.4\n';const offsets=[0];objects.forEach((o,i)=>{offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`;});const start=pdf.length;pdf+=`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(n=>`${String(n).padStart(10,'0')} 00000 n \n`).join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF`;
+  const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=`Lioni-Invoice-${clean(fields.name).replace(/[^a-zA-Z0-9]+/g,'-')||'Order'}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
 function App() {
+  const [showInvoice, setShowInvoice] = useState(false);
+  const [invoiceFields, setInvoiceFields] = useState({name:"",address:"",date:"",phone:"",phone2:"",time:"",room:"",people:"",deposit:"",notes:""});
   const [cart, setCart] = useState([]);
   const [melodySize, setMelodySize] = useState('2');
   const [urbanHeroOption, setUrbanHeroOption] = useState('Regular / No Tuna');
@@ -676,8 +744,8 @@ function App() {
             { name: 'Grilled Chicken & Mozzarella', price: 16 },
             { name: 'Eggplant & Cheese', price: 14 },
             { name: 'Eggplant & Mozzarella', price: 15 },
-            { name: 'Prosciutto or Veal & Cheese', price: 20 },
-            { name: 'Prosciutto or Veal & Mozzarella', price: 24 },
+            { name: 'Prosciutto or Veal & Cheese', price: 18 },
+            { name: 'Prosciutto or Veal & Mozzarella', price: 19 },
             { name: 'Just Tuna (No Cheese)', price: 13 },
             { name: 'Just Grilled Veggies (No Cheese)', price: 13 },
             { name: 'Just Meat (No Cheese)', price: 14 },
@@ -708,8 +776,15 @@ function App() {
   };
 
   
+  const isSpecialAppetizer = item => item?.category === 'Appetizers' && ['A3', 'A4', 'A5', 'A6', 'A7'].includes(item.id);
+
   function openCustomization(item, index = null) {
     setHeroQuantity(1);
+    if (isSpecialAppetizer(item)) {
+      setSelectedItem(item);
+      setEditIndex(index);
+      return;
+    }
     if (item.category === 'Melody Lanes – Catering') {
       setSelectedItem(item);
       setEditIndex(index);
@@ -797,6 +872,20 @@ function App() {
 
 
   function saveToCart() {
+    if (isSpecialAppetizer(selectedItem)) {
+      const entry = { ...selectedItem, addons: [], total: selectedItem.manualPrice ?? selectedItem.price };
+      setCart(prev => {
+        const copies = Array.from({ length: heroQuantity }, () => ({ ...entry }));
+        if (editIndex === null) return [...prev, ...copies];
+        const updated = [...prev];
+        updated.splice(editIndex, 1, ...copies);
+        return updated;
+      });
+      setSelectedItem(null);
+      setEditIndex(null);
+      setHeroQuantity(1);
+      return;
+    }
     if (selectedItem.category === 'Melody Lanes – Catering') {
       const price = melodySize === '3' ? selectedItem.largePrice : selectedItem.smallPrice;
       const item = { ...selectedItem, melodySize, price, total: price, addons: [], name: `${selectedItem.name} (${melodySize}FT)` };
@@ -961,7 +1050,12 @@ function App() {
     }));
   }
 
-  const rawSubtotal = cart.reduce((sum, item) => sum + item.total, 0);
+  // Mix-and-match appetizer special: each complete group of five saves $1.50.
+  // Explicit manual item prices take precedence over the promotion.
+  const appetizerSpecialCount = cart.filter(item => ['A3', 'A4', 'A5', 'A6', 'A7'].includes(item.id) && item.category === 'Appetizers' && item.price === 1.5 && item.manualPrice == null).length;
+  const appetizerSpecialGroups = Math.floor(appetizerSpecialCount / 5);
+  const appetizerSpecialDiscount = appetizerSpecialGroups * 1.5;
+  const rawSubtotal = cart.reduce((sum, item) => sum + item.total, 0) - appetizerSpecialDiscount;
   const subtotal = manualSubtotal ? parseFloat(manualSubtotal) || 0 : rawSubtotal;
   const tip = Number(customTip);
   const delivery = Math.max(0, Number(deliveryFee) || 0);
@@ -1084,6 +1178,15 @@ function App() {
   const groupedCart = groupCartItems(cart);
 
 const finalTotal = subtotalWithTax + serviceFee;
+  function generateInvoice() {
+    const rows = groupedCart.map(item => ({quantity:item.quantity, description:item.name.replace(/^(.*?) \((\d+)\s*ft(?:, (Pan|Tray|Cutting Board))?\)$/i,(_,name,feet,pack)=>`${feet}FT ${name}${pack && pack!=='Cutting Board'?' '+pack:''}`).replace(/^(.*?) \((Full Tray|Half Tray|Full|Half|Large|Small)\)$/i,(_,name,size)=>`${size.replace(/Half Tray|Half/i,'1/2').replace(/Full Tray/i,'Full')} ${name}`) + (item.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount:item.total}));
+    if (appetizerSpecialDiscount) rows.push({quantity:'',description:'5 for $6 Special',amount:-appetizerSpecialDiscount});
+    if (manualSubtotal && Math.abs(subtotal-rawSubtotal)>0.00001) rows.push({quantity:'',description:'Manual subtotal adjustment',amount:subtotal-rawSubtotal});
+    if (urbanAirDiscount) rows.push({quantity:'',description:'Urban Air Discount (10%)',amount:-urbanAirDiscount});
+    const deposit = Math.max(0, Number(invoiceFields.deposit)||0);
+    downloadLioniInvoice(invoiceFields,rows,[['SUB-TOTAL',subtotalAfterDiscount],['TIP/DELIVERY FEE',tip+delivery],['TAX',taxExempt || exemptOnly ? 'EXEMPT' : tax],['SUB-TOTAL',subtotalWithTax],['NON-CASH ADJ',serviceFee],['SUB-TOTAL',finalTotal],['DEPOSIT',invoiceFields.deposit===''?null:deposit],['TOTAL',finalTotal-deposit]]);
+  }
+
 
 return (
     <div className="lioni-pos-root" style={{ fontFamily: '"Montserrat", Arial, sans-serif', background: '#F4F5F0', padding: 20, minHeight: '100vh', width: '100%', maxWidth: '100%', boxSizing: 'border-box', overflowX: 'clip' }}>
@@ -1237,6 +1340,30 @@ return (
               ))}
             </div>
             <p><strong>Total: ${((selectedItem.coffeePrices ? selectedItem.coffeePrices[cateringOption] : cateringOption === 'deep' ? selectedItem.deepPrice : cateringOption === 'full' ? selectedItem.fullPrice : cateringOption === 'pound' ? selectedItem.poundPrice : cateringOption === 'person' ? selectedItem.personPrice : selectedItem.halfPrice) * heroQuantity).toFixed(2)}</strong></p>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button onClick={saveToCart} style={{ background: '#008C45', color: '#fff', border: 0, borderRadius: 7, padding: '10px 14px' }}>{editIndex === null ? 'Add' : 'Save'} {heroQuantity} to Cart</button>
+              <button onClick={() => { setSelectedItem(null); setEditIndex(null); }} style={{ border: '1px solid #ccc', borderRadius: 7, padding: '10px 14px' }}>Cancel</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {isSpecialAppetizer(selectedItem) && (
+        <div className="lioni-overlay" onClick={e => { if (e.target === e.currentTarget) { setSelectedItem(null); setEditIndex(null); } }} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
+          <div className="lioni-dialog" style={{ background: '#fff', borderRadius: 16, padding: 20, width: '90%', maxWidth: 390, boxShadow: '0 4px 16px rgba(0,0,0,.2)' }}>
+            <h2 style={{ marginTop: 0 }}>{selectedItem.name}</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '16px 0' }}>
+              <strong>Quantity</strong>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <button type="button" onClick={() => setHeroQuantity(q => Math.max(1, q - 1))} disabled={heroQuantity === 1} style={{ minWidth: 42, minHeight: 42, borderRadius: 8, fontSize: 20 }}>−</button>
+                <select aria-label="Quantity" value={heroQuantity} onChange={e => setHeroQuantity(Number(e.target.value))} style={{ minHeight: 42, fontSize: 16, borderRadius: 8, padding: 6 }}>
+                  {Array.from({ length: 99 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+                </select>
+                <button type="button" onClick={() => setHeroQuantity(q => Math.min(99, q + 1))} style={{ minWidth: 42, minHeight: 42, borderRadius: 8, fontSize: 20 }}>+</button>
+              </div>
+            </div>
+            <p style={{ color: '#008C45', fontWeight: 600 }}>5 for $6 · Mix and match</p>
+            <p><strong>Total before special: ${((selectedItem.manualPrice ?? selectedItem.price) * heroQuantity).toFixed(2)}</strong></p>
             <div style={{ display: 'flex', gap: 8 }}>
               <button onClick={saveToCart} style={{ background: '#008C45', color: '#fff', border: 0, borderRadius: 7, padding: '10px 14px' }}>{editIndex === null ? 'Add' : 'Save'} {heroQuantity} to Cart</button>
               <button onClick={() => { setSelectedItem(null); setEditIndex(null); }} style={{ border: '1px solid #ccc', borderRadius: 7, padding: '10px 14px' }}>Cancel</button>
@@ -1661,6 +1788,7 @@ return (
                   />
                 </label>
               </div>
+              {appetizerSpecialGroups > 0 && <p style={{ color: '#008C45', fontWeight: 600 }}>5 for $6 Special × {appetizerSpecialGroups}: −${appetizerSpecialDiscount.toFixed(2)}{manualSubtotal ? ' (manual subtotal overrides)' : ''}</p>}
               {urbanAirSubtotal > 0 && <p>Urban Air Discount (10%): −${urbanAirDiscount.toFixed(2)}</p>}
               {urbanAirSubtotal > 0 && <p>Subtotal After Discount: ${subtotalAfterDiscount.toFixed(2)}</p>}
               <p>Subtotal with Tip &amp; Delivery Fee: ${subtotalWithTipAndDelivery.toFixed(2)}</p>
@@ -1668,9 +1796,26 @@ return (
               {!exemptOnly && <p>Subtotal with Tax: ${subtotalWithTax.toFixed(2)}</p>}
               <p>{exemptOnly ? 'Service Fee (3.95%): N/A' : `Service Fee (${urbanAirSubtotal > 0 || melodySubtotal > 0 ? '3.95% on non-exempt items only' : '3.95%'}): $${serviceFee.toFixed(2)}`}</p>
               <p><strong>Final Total: ${finalTotal.toFixed(2)}</strong></p>
+              <button type="button" disabled={!cart.length} onClick={() => setShowInvoice(true)} style={{width:'100%',padding:12,background:'#008C45',color:'#fff',border:0,borderRadius:8,fontWeight:700}}>Generate Invoice</button>
             </div>
 
             </div>
+          </div>
+        </div>
+      )}
+      {showInvoice && (
+        <div className="lioni-overlay" style={{position:'fixed',inset:0,zIndex:10000,background:'rgba(0,0,0,.5)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+          <div className="lioni-dialog" style={{background:'#fff',width:440,maxHeight:'90vh',overflowY:'auto',padding:20,borderRadius:12}}>
+            <h2>Generate Invoice</h2>
+            <form onSubmit={e=>{e.preventDefault();generateInvoice();}}>
+              {[["name","Name","text"],["address","Address","text"],["date","Date","date"],["phone","Phone Number","tel"],["phone2","Second Phone Number","tel"],["time","Time","text"],["room","Room","text"],["people","People","number"],["deposit","Deposit ($)","number"]].map(([key,label,type])=>(
+                <label key={key} style={{display:'block',marginBottom:10,fontWeight:600}}>{label}<input type={type} min={type==='number'?0:undefined} step={key==='deposit'?'0.01':undefined} value={invoiceFields[key]} onChange={e=>setInvoiceFields(prev=>({...prev,[key]:e.target.value}))} style={{display:'block',width:'100%',padding:9,border:'1px solid #bbb',borderRadius:6,marginTop:4}} /></label>
+              ))}
+              <label style={{display:'block',fontWeight:600}}>Notes<textarea rows={3} value={invoiceFields.notes} onChange={e=>setInvoiceFields(prev=>({...prev,notes:e.target.value}))} style={{display:'block',width:'100%',padding:9,border:'1px solid #bbb',borderRadius:6}} /></label>
+              <p><strong>Balance: ${(finalTotal-Math.max(0,Number(invoiceFields.deposit)||0)).toFixed(2)}</strong></p>
+              <button type="submit" style={{background:'#008C45',color:'#fff',border:0,borderRadius:8,padding:12,width:'100%',fontWeight:700}}>Generate PDF Invoice</button>
+              <button type="button" onClick={()=>setShowInvoice(false)} style={{width:'100%',marginTop:8,padding:10}}>Close</button>
+            </form>
           </div>
         </div>
       )}
