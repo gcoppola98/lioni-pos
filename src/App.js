@@ -757,12 +757,17 @@ function App() {
   };
 
   // Search by displayed number, item name, or ingredient description.
-  const normalizedSearch = searchTerm.trim().toLowerCase();
-  const filteredItems = items.filter(
-    (item) => (activeCategory === 'All' || item.category === activeCategory) &&
-      (!normalizedSearch || [item.name, item.id, item.description]
-        .some(value => String(value ?? '').toLowerCase().includes(normalizedSearch)))
-  );
+  const normalizeItemSearch = value => String(value ?? '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9#]+/g, ' ').trim()
+    .replace(/\broast(?:ed)?\s*beef\b/g, 'roast beef');
+  const normalizedSearch = normalizeItemSearch(searchTerm);
+  const filteredItems = items.filter(item => {
+    if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+    if (!normalizedSearch) return true;
+    const searchable = normalizeItemSearch([item.name, item.id, item.description].filter(Boolean).join(' '));
+    return normalizedSearch.split(/\s+/).every(word => searchable.includes(word));
+  });
 
   const getItemCountInCategory = (cat) => {
     if (cat === 'All') return items.length;
@@ -1220,7 +1225,7 @@ return (
       <input
         type="text"
         value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
+        onChange={(e) => { setSearchTerm(e.target.value); if (e.target.value.trim()) setActiveCategory('All'); }}
         placeholder="Search items..." style={{ width: '100%', padding: 12, borderRadius: 10, border: '1px solid #ccc', marginBottom: 16, fontSize: '16px' }}
       />
 
