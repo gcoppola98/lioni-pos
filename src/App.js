@@ -446,6 +446,7 @@ const items = [
   {"id": "BR_17", "name": "Grape Jelly", "category": "Breakfast – Catering", "price": 7.5, "poundPrice": 7.5},
   {"id": "BR_18", "name": "Egg Salad", "category": "Breakfast – Catering", "price": 9, "poundPrice": 9},
   {"id": "BR_19", "name": "Tuna Fish/Chicken Salad", "category": "Breakfast – Catering", "price": 12, "poundPrice": 12},
+  { id: "HERO_PLATTER", name: "Hero Platter", category: "Platters – Catering", price: 0, description: "Build a platter with individual heroes at regular menu prices" },
   {"id": "PL_1", "name": "Wrap Platter", "category": "Platters – Catering", "price": 65, "smallPrice": 65, "largePrice": 125},
   {"id": "PL_2", "name": "Antipasto Platter", "category": "Platters – Catering", "price": 99, "smallPrice": 99, "largePrice": 175},
   {"id": "PL_3", "name": "Mozzarella & Tomato Platter", "category": "Platters – Catering", "price": 65, "smallPrice": 65, "largePrice": 125},
@@ -617,7 +618,7 @@ function downloadLioniInvoice(fields, rows, totals) {
     const wrapped = [];
     words.forEach(w => { if (line && (line + ' ' + w).length > 49) { wrapped.push(line); line = w; } else line += (line ? ' ' : '') + w; });
     wrapped.push(line);
-    wrapped.forEach((description, i) => lines.push({ description, quantity: i ? '' : row.quantity, amount: i ? '' : money(row.amount) }));
+    wrapped.forEach((description, i) => lines.push({ description, quantity: i ? '' : row.quantity, amount: i || row.amount == null ? '' : money(row.amount) }));
   });
   const count = Math.max(1, Math.ceil(lines.length / 31));
   for (let page = 0; page < count; page++) {
@@ -669,10 +670,213 @@ function downloadLioniInvoice(fields, rows, totals) {
   const url=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=`Lioni-Invoice-${clean(fields.name).replace(/[^a-zA-Z0-9]+/g,'-')||'Order'}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
+// Each platter stays a single cart entry; the heroes inside it have their
+// own quantities, add-ons, and optional per-hero base-price overrides.
+const HERO_PLATTER_ID = 'HERO_PLATTER';
+const platterMoney = value => Math.round((Number(value) || 0) * 100) / 100;
+const platterUnitTotal = line => platterMoney((line.manualPrice ?? line.price) +
+  (line.addons || []).reduce((sum, addon) => sum + addon.price * addon.qty, 0));
+const platterLineTotal = line => platterMoney(platterUnitTotal(line) * line.quantity);
+const platterTotal = lines => platterMoney(lines.reduce((sum, line) => sum + platterLineTotal(line), 0));
+const platterHeroCount = lines => lines.reduce((sum, line) => sum + line.quantity, 0);
+const platterAddonsText = line => (line.addons || []).map(a => a.qty + '× ' + a.name).join(', ');
+const platterCatalogLine = item => ({
+  id: item.id, name: item.name, category: item.category, description: item.description,
+  price: item.price, quantity: 1, addons: [],
+});
+const addPlatterLine = (lines, line) => {
+  const same = lines.findIndex(l => l.id === line.id && l.name === line.name &&
+    l.price === line.price && l.manualPrice === line.manualPrice && l.quantity + line.quantity <= 999 &&
+    JSON.stringify(l.addons) === JSON.stringify(line.addons));
+  if (same < 0) return [...lines, line];
+  return lines.map((l, i) => i === same ? { ...l, quantity: l.quantity + line.quantity } : l);
+};
+const makePlatterCartItem = (number, lines) => {
+  const total = platterTotal(lines);
+  return { id: HERO_PLATTER_ID, name: 'Hero Platter #' + number, platterNumber: number,
+    category: 'Platters – Catering', price: total, total, addons: [], platterItems: lines };
+};
+
+function HeroPlatterBuilder({ number, initialItems, editing, catalog, normalizeSearch, availableAddons, onSave, onCancel }) {
+  const [lines, setLines] = useState(() => initialItems.map(line => ({ ...line, addons: (line.addons || []).map(a => ({ ...a })) })));
+  const [tab, setTab] = useState('find');
+  const [category, setCategory] = useState('All');
+  const [query, setQuery] = useState('');
+  const [editor, setEditor] = useState(null);
+  const [addonQuery, setAddonQuery] = useState('');
+  const [openAddons, setOpenAddons] = useState([]);
+  const selectedCount = platterHeroCount(lines);
+  const total = platterTotal(lines);
+  const matches = catalog.filter(item => {
+    if (category !== 'All' && item.category !== category && !(category === 'Regular Heroes' && item.id === '#22')) return false;
+    const searchable = normalizeSearch([item.name, item.id, item.description].filter(Boolean).join(' '));
+    return normalizeSearch(query).split(/\s+/).every(word => searchable.includes(word));
+  });
+  const tabs = [['All', 'All'], ['Regular Heroes', 'Regular'], ['Smoked Mozzarella Heroes', 'Smoked Mozzarella'], ['"P" Heroes', 'P Heroes']];
+  const money = n => '$' + n.toFixed(2);
+  const beginEdit = (line, index = null) => {
+    setAddonQuery('');
+    setOpenAddons([]);
+    setEditor({ index, line: { ...line, addons: (line.addons || []).map(a => ({ ...a })) },
+      override: line.manualPrice == null ? '' : String(line.manualPrice),
+      customPrice: String(line.price ?? 0) });
+  };
+  const changeEditorLine = patch => setEditor(prev => ({ ...prev, line: { ...prev.line, ...patch } }));
+  const applyAddon = (opt, delta) => setEditor(prev => {
+    const addons = prev.line.addons;
+    const existing = addons.find(a => a.name === opt.name);
+    const qty = Math.max(0, Math.min(99, (existing?.qty || 0) + delta));
+    const next = existing ? addons.map(a => a.name === opt.name ? { ...a, qty } : a).filter(a => a.qty > 0) :
+      qty ? [...addons, { name: opt.name, price: opt.price, qty }] : addons;
+    return { ...prev, line: { ...prev.line, addons: next } };
+  });
+  const activeLine = editor ? {
+    ...editor.line,
+    ...(editor.line.id === '#22' ? { name: editor.line.name.trim() || 'Custom', price: Math.max(0, platterMoney(editor.customPrice)) } : {}),
+    manualPrice: editor.override === '' ? undefined : Math.max(0, platterMoney(editor.override)),
+  } : null;
+  const saveHero = () => {
+    if (!activeLine) return;
+    const { index } = editor;
+    const updatedLine = activeLine;
+    setLines(prev => index === null ? addPlatterLine(prev, updatedLine) :
+      prev.map((line, i) => i === index ? updatedLine : line));
+    setEditor(null);
+    setTab('selected');
+  };
+  const changeQuantity = (index, quantity) => setLines(prev => prev.map((line, i) =>
+    i === index ? { ...line, quantity: Math.max(1, Math.min(999, Number(quantity) || 1)) } : line));
+  const qtyControl = (quantity, change, label) => (
+    <div className="hp-qty">
+      <button type="button" aria-label={'Decrease ' + label} disabled={quantity <= 1} onClick={() => change(quantity - 1)}>−</button>
+      <select aria-label={label} value={quantity} onChange={e => change(Number(e.target.value))}>
+        {Array.from({ length: Math.max(99, quantity) }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+      </select>
+      <button type="button" aria-label={'Increase ' + label} disabled={quantity >= 999} className="hp-green" onClick={() => change(quantity + 1)}>+</button>
+    </div>
+  );
+  return (
+    <div className="lioni-overlay hp-overlay">
+      <div className="lioni-dialog hp-dialog" role="dialog" aria-modal="true" aria-label={'Hero Platter #' + number}>
+        <style>{`
+          .lioni-pos-root .hp-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); backdrop-filter: blur(4px); }
+          .lioni-pos-root .hp-dialog { background: white; width: min(100%, 560px); height: min(90dvh, 780px); max-height: calc(100dvh - 24px); border-radius: 16px; padding: 0 !important; overflow: hidden !important; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+          .hp-head, .hp-foot { flex-shrink: 0; padding: 13px 16px; background: #F4F5F0; }
+          .hp-head { border-bottom: 1px solid #ddd; }
+          .hp-foot { border-top: 1px solid #ddd; }
+          .hp-body { flex: 1; min-height: 0; padding: 12px 16px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+          .hp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; flex-wrap: wrap; }
+          .hp-detail { font-size: 12px; color: #555; line-height: 1.4; margin-top: 4px; overflow-wrap: anywhere; }
+          .hp-dialog button, .hp-qty button, .hp-qty select { border: 1px solid #ccc; background: #fff; border-radius: 8px; padding: 8px 10px; color: #222; font-size: 13px; font-weight: 600; min-height: 38px; }
+          .hp-dialog button:disabled, .hp-qty button:disabled { opacity: .45; cursor: default; }
+          .hp-dialog button.hp-green, .hp-qty button.hp-green { background: #008C45; border-color: #008C45; color: white; }
+          .hp-dialog button.hp-remove { color: #CD212A; }
+          .hp-qty { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+          .hp-qty button { min-width: 36px; padding: 4px 8px; font-size: 19px; }
+          .hp-qty select { font-size: 16px; width: 60px; text-align: center; padding: 4px; }
+          .hp-input { display: block; width: 100%; border: 1px solid #ccc; border-radius: 8px; padding: 10px; font-size: 16px; margin: 6px 0 10px; }
+          .hp-item { border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+          .hp-item-name { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+          .hp-cats { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
+          .hp-cats button { min-height: 34px; padding: 5px 8px; }
+          @media(max-width: 600px) { .hp-head,.hp-foot,.hp-body { padding-left: 12px; padding-right: 12px; } .lioni-pos-root .hp-dialog { height: calc(100dvh - 24px); } }
+        `}</style>
+        <div className="hp-head">
+          <div className="hp-row">
+            <strong style={{ fontSize: 19 }}>{editor ? 'Customize ' + editor.line.name : 'Hero Platter #' + number}</strong>
+            <button type="button" onClick={editor ? () => setEditor(null) : onCancel}>{editor ? 'Back' : 'Cancel'}</button>
+          </div>
+          {!editor && <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+            <button type="button" className={tab === 'find' ? 'hp-green' : ''} style={{ flex: 1 }} onClick={() => setTab('find')}>Find Heroes</button>
+            <button type="button" className={tab === 'selected' ? 'hp-green' : ''} style={{ flex: 1 }} onClick={() => setTab('selected')}>Selected ({selectedCount})</button>
+          </div>}
+        </div>
+        <div className="hp-body" key={editor ? 'edit' : tab}>
+          {editor ? <>
+            {editor.line.description && <p className="hp-detail" style={{ marginTop: 0 }}>{editor.line.description}</p>}
+            <div className="hp-row" style={{ marginBottom: 10 }}>
+              <strong>Quantity</strong>
+              {qtyControl(editor.line.quantity, quantity => changeEditorLine({ quantity }), 'hero quantity')}
+            </div>
+            {editor.line.id === '#22' && <>
+              <label>Custom Item<input className="hp-input" value={editor.line.name === 'Custom' ? '' : editor.line.name} onChange={e => changeEditorLine({ name: e.target.value })} placeholder="Enter hero name" /></label>
+              <label>Base Price ($)<input className="hp-input" type="number" inputMode="decimal" min="0" step="0.01" value={editor.customPrice} onChange={e => setEditor(prev => ({ ...prev, customPrice: e.target.value }))} /></label>
+            </>}
+            <label>Manual Price per Hero ($)
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <input className="hp-input" type="number" inputMode="decimal" min="0" step="0.01" value={editor.override} placeholder={Number(editor.line.id === '#22' ? editor.customPrice || 0 : editor.line.price).toFixed(2)} onChange={e => setEditor(prev => ({ ...prev, override: e.target.value }))} style={{ flex: 1 }} />
+                <button type="button" disabled={editor.override === ''} onClick={() => setEditor(prev => ({ ...prev, override: '' }))}>Reset</button>
+              </div>
+            </label>
+            <div className="hp-item" style={{ background: '#F4F5F0' }}>
+              <strong>Selected Add-Ons</strong>
+              {editor.line.addons.length ? editor.line.addons.map(a => <div key={a.name} className="hp-row" style={{ marginTop: 8 }}>
+                <span style={{ fontSize: 13 }}>{a.qty}× {a.name}</span><button type="button" className="hp-remove" onClick={() => applyAddon(a, -a.qty)}>Remove</button>
+              </div>) : <div className="hp-detail">No add-ons selected.</div>}
+            </div>
+            <input className="hp-input" value={addonQuery} onChange={e => setAddonQuery(e.target.value)} placeholder="Search add-ons..." aria-label="Search platter add-ons" />
+            {availableAddons(editor.line).map(cat => {
+              const options = cat.options.filter(opt => !addonQuery || normalizeSearch(opt.name).includes(normalizeSearch(addonQuery)));
+              if (!options.length) return null;
+              const expanded = Boolean(addonQuery) || openAddons.includes(cat.title);
+              return <div key={cat.title} className="hp-item">
+                <button type="button" aria-expanded={expanded} onClick={() => setOpenAddons(prev => prev.includes(cat.title) ? prev.filter(title => title !== cat.title) : [...prev, cat.title])} style={{ width: '100%', textAlign: 'left' }}>{cat.title} {expanded ? '▾' : '▸'}</button>
+                {expanded && options.map(opt => <div key={opt.name} className="hp-row" style={{ marginTop: 7 }}>
+                  <span className="hp-item-name" style={{ fontSize: 13 }}>{opt.name} <span className="hp-detail">{money(opt.price)}</span></span>
+                  <div className="hp-qty"><button type="button" aria-label={'Remove one ' + opt.name} onClick={() => applyAddon(opt, -1)}>−</button><strong>{editor.line.addons.find(a => a.name === opt.name)?.qty || 0}</strong><button type="button" aria-label={'Add one ' + opt.name} onClick={() => applyAddon(opt, 1)}>+</button></div>
+                </div>)}
+              </div>;
+            })}
+          </> : tab === 'find' ? <>
+            <input className="hp-input" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search hero number, name or ingredients..." aria-label="Search platter heroes" />
+            <div className="hp-cats">{tabs.map(([value, label]) => <button type="button" key={value} className={category === value ? 'hp-green' : ''} onClick={() => setCategory(value)}>{label}</button>)}</div>
+            {matches.map(item => {
+              const count = lines.filter(line => line.id === item.id).reduce((sum, line) => sum + line.quantity, 0);
+              return <div className="hp-item" key={item.id}>
+                <div className="hp-row">
+                  <div className="hp-item-name"><strong>{item.name}</strong>{item.id !== '#22' && <strong style={{ marginLeft: 8 }}>{money(item.price)}</strong>}{count > 0 && <span style={{ marginLeft: 8, fontSize: 12, color: '#008C45' }}>✓ {count} added</span>}</div>
+                  <button type="button" onClick={() => beginEdit(platterCatalogLine(item))}>{item.id === '#22' ? 'Customize' : 'Options'}</button>
+                  {item.id !== '#22' && <button type="button" className="hp-green" aria-label={'Add ' + item.name + ' to platter'} onClick={() => setLines(prev => addPlatterLine(prev, platterCatalogLine(item)))}>+ Add</button>}
+                </div>
+                {item.description && <div className="hp-detail">{item.description}</div>}
+              </div>;
+            })}
+            {!matches.length && <p>No heroes match your search.</p>}
+          </> : <>
+            {!lines.length && <p>No heroes added yet. Tap Find Heroes to start.</p>}
+            {lines.map((line, index) => <div className="hp-item" key={index}>
+              <div className="hp-row">
+                <strong className="hp-item-name">{line.name} × {line.quantity}</strong>
+                <strong>{money(platterLineTotal(line))}</strong>
+              </div>
+              <div className="hp-detail">{money(platterUnitTotal(line))} per hero{line.manualPrice != null ? ' · Manual price' : ''}</div>
+              {!!line.addons.length && <div className="hp-detail">{platterAddonsText(line)}</div>}
+              <div className="hp-row" style={{ marginTop: 8 }}>
+                {qtyControl(line.quantity, quantity => changeQuantity(index, quantity), 'quantity of ' + line.name)}
+                <div style={{ display: 'flex', gap: 5 }}><button type="button" onClick={() => beginEdit(line, index)}>Edit</button><button type="button" className="hp-remove" onClick={() => setLines(prev => prev.filter((_, i) => i !== index))}>Remove</button></div>
+              </div>
+            </div>)}
+          </>}
+        </div>
+        <div className="hp-foot">
+          {editor ? <>
+            <div className="hp-row" style={{ marginBottom: 8 }}><strong>Hero Total</strong><strong>{money(platterLineTotal(activeLine))}</strong></div>
+            <button type="button" className="hp-green" style={{ width: '100%' }} onClick={saveHero}>{editor.index === null ? 'Add to Platter' : 'Save Hero'}</button>
+          </> : <>
+            <div className="hp-row" style={{ marginBottom: 8 }}><span>{selectedCount} {selectedCount === 1 ? 'hero' : 'heroes'}</span><strong>Platter Total: {money(total)}</strong></div>
+            <button type="button" className="hp-green" style={{ width: '100%' }} disabled={!lines.length} onClick={() => onSave(lines)}>{editing ? 'Save Platter' : 'Add Platter to Cart'}</button>
+          </>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [showInvoice, setShowInvoice] = useState(false);
   const [invoiceFields, setInvoiceFields] = useState({name:"",address:"",date:"",phone:"",phone2:"",time:"",room:"",people:"",deposit:"",notes:""});
   const [cart, setCart] = useState([]);
+  const [platterDraft, setPlatterDraft] = useState(null);
   const [melodySize, setMelodySize] = useState('2');
   const [urbanHeroOption, setUrbanHeroOption] = useState('Regular / No Tuna');
   const [partyHeroFeet, setPartyHeroFeet] = useState(2);
@@ -699,9 +903,11 @@ function App() {
   const [customItemText, setCustomItemText] = useState('');
   const [customItemPrice, setCustomItemPrice] = useState('');
 
-  // Keep the menu stationary while the cart is open (including iPhone Safari).
+  const overlayLocksMenu = showCart || Boolean(platterDraft);
+
+  // Keep the menu stationary while the cart or platter builder is open (including iPhone Safari).
   useEffect(() => {
-    if (!showCart) return undefined;
+    if (!overlayLocksMenu) return undefined;
 
     const scrollY = window.scrollY;
     const body = document.body;
@@ -724,7 +930,7 @@ function App() {
       Object.assign(body.style, previous);
       window.scrollTo(0, scrollY);
     };
-  }, [showCart]);
+  }, [overlayLocksMenu]);
 
 
   const heroCategories = ['Regular Heroes', 'Smoked Mozzarella Heroes', '"P" Heroes'];
@@ -783,7 +989,25 @@ function App() {
   
   const isSpecialAppetizer = item => item?.category === 'Appetizers' && ['A3', 'A4', 'A5', 'A6', 'A7'].includes(item.id);
 
+  function openHeroPlatter(item = null) {
+    const number = item?.platterNumber ?? (1 + cart.reduce((max, entry) => Math.max(max, entry.platterNumber || 0), 0));
+    setPlatterDraft({ number, initialItems: item?.platterItems || [], editing: Boolean(item?.platterItems) });
+  }
+
+  function saveHeroPlatter(lines) {
+    if (!lines.length || !platterDraft) return;
+    const entry = makePlatterCartItem(platterDraft.number, lines);
+    setCart(prev => platterDraft.editing
+      ? prev.map(item => item.id === HERO_PLATTER_ID && item.platterNumber === platterDraft.number ? entry : item)
+      : [...prev, entry]);
+    setPlatterDraft(null);
+  }
+
   function openCustomization(item, index = null) {
+    if (item.id === HERO_PLATTER_ID) {
+      openHeroPlatter(index === null ? null : item);
+      return;
+    }
     setHeroQuantity(1);
     if (isSpecialAppetizer(item)) {
       setSelectedItem(item);
@@ -1096,8 +1320,8 @@ function App() {
   function groupCartItems(cart) {
     const grouped = [];
     cart.forEach((item, cartIndex) => {
-      const matchIndex = grouped.findIndex(g =>
-        g.name === item.name &&
+      const matchIndex = item.id === HERO_PLATTER_ID ? -1 : grouped.findIndex(g =>
+        g.id !== HERO_PLATTER_ID && g.name === item.name &&
         g.price === item.price &&
         g.manualPrice === item.manualPrice &&
         JSON.stringify(g.addons) === JSON.stringify(item.addons)
@@ -1138,6 +1362,10 @@ function App() {
   // Restore all manual item prices and remove any manual subtotal override.
   function resetAllCartPrices() {
     setCart(prev => prev.map(entry => {
+      if (entry.id === HERO_PLATTER_ID) {
+        const lines = entry.platterItems.map(({ manualPrice, ...line }) => line);
+        return makePlatterCartItem(entry.platterNumber, lines);
+      }
       const { manualPrice: _oldManualPrice, ...rest } = entry;
       const addonsTotal = (entry.addons || []).reduce((sum, addon) => sum + addon.price * addon.qty, 0);
       return { ...rest, total: entry.price + addonsTotal };
@@ -1184,7 +1412,10 @@ function App() {
 
 const finalTotal = subtotalWithTax + serviceFee;
   function generateInvoice() {
-    const rows = groupedCart.map(item => ({quantity:item.quantity, description:item.name.replace(/^(.*?) \((\d+)\s*ft(?:, (Pan|Tray|Cutting Board))?\)$/i,(_,name,feet,pack)=>`${feet}FT ${name}${pack && pack!=='Cutting Board'?' '+pack:''}`).replace(/^(.*?) \((Full Tray|Half Tray|Full|Half|Large|Small)\)$/i,(_,name,size)=>`${size.replace(/Half Tray|Half/i,'1/2').replace(/Full Tray/i,'Full')} ${name}`) + (item.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount:item.total}));
+    const rows = groupedCart.flatMap(item => item.id === HERO_PLATTER_ID ? [
+      { quantity: '', description: item.name + ' - $' + item.total.toFixed(2), amount: null },
+      ...item.platterItems.map(line => ({ quantity: line.quantity, description: line.name + (line.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount: platterLineTotal(line) }))
+    ] : [{quantity:item.quantity, description:item.name.replace(/^(.*?) \((\d+)\s*ft(?:, (Pan|Tray|Cutting Board))?\)$/i,(_,name,feet,pack)=>`${feet}FT ${name}${pack && pack!=='Cutting Board'?' '+pack:''}`).replace(/^(.*?) \((Full Tray|Half Tray|Full|Half|Large|Small)\)$/i,(_,name,size)=>`${size.replace(/Half Tray|Half/i,'1/2').replace(/Full Tray/i,'Full')} ${name}`) + (item.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount:item.total}]);
     if (appetizerSpecialDiscount) rows.push({quantity:'',description:'5 for $6 Special',amount:-appetizerSpecialDiscount});
     if (manualSubtotal && Math.abs(subtotal-rawSubtotal)>0.00001) rows.push({quantity:'',description:'Manual subtotal adjustment',amount:subtotal-rawSubtotal});
     if (urbanAirDiscount) rows.push({quantity:'',description:'Urban Air Discount (10%)',amount:-urbanAirDiscount});
@@ -1244,7 +1475,11 @@ return (
       {activeCategory === 'Melody Lanes – Catering' && <p style={{ margin: '0 0 12px', fontWeight: 600 }}>Always tax exempt · No service fee · Delivery fee when applicable</p>}
       {activeCategory === 'Urban Air – Catering' && <p style={{ margin: '0 0 12px', fontWeight: 600 }}>Always 10% off Urban Air items · Always tax exempt · No service fee · $15 delivery fee when delivery applies</p>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 100px), 1fr))', gap: 12 }}>
-        {filteredItems.map(item => (
+        {filteredItems.map(item => item.id === HERO_PLATTER_ID ? (
+          <button key={item.id} type="button" onClick={() => openHeroPlatter()} style={{ padding: 10, borderRadius: 8, background: '#fff', border: '2px solid #008C45', textAlign: 'left', color: '#008C45', fontSize: 16 }}>
+            <strong>Hero Platter</strong>
+          </button>
+        ) : (
           <div
             key={item.id}
             style={{ padding: 10, borderRadius: 8, background: '#ffffff', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', cursor: 'pointer' }}
@@ -1654,8 +1889,21 @@ return (
         </div>
       )}
 
+      {platterDraft && (
+        <HeroPlatterBuilder
+          number={platterDraft.number}
+          initialItems={platterDraft.initialItems}
+          editing={platterDraft.editing}
+          catalog={items.filter(isHeroItem)}
+          normalizeSearch={normalizeItemSearch}
+          availableAddons={getAvailableAddons}
+          onSave={saveHeroPlatter}
+          onCancel={() => setPlatterDraft(null)}
+        />
+      )}
+
       {/* Cart Modal */}
-      {showCart && (
+      {showCart && !platterDraft && (
         <div className="lioni-overlay" style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }} onClick={(e) => { if (e.target === e.currentTarget) { setShowCart(false); setManualSubtotal(''); } }}>
           <div className="lioni-dialog" style={{ background: '#ffffff', borderRadius: 18, width: '90%', maxWidth: 500, maxHeight: '90dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             {/* Fixed cart header: stays visible while only the cart contents scroll. */}
@@ -1684,7 +1932,30 @@ return (
               </button>
             </div>
             <div style={{ padding: '16px 0', overflowY: 'auto', minHeight: 0, flex: 1, overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}>
-            {groupedCart.map((item, idx) => (
+            {groupedCart.map((item, idx) => item.id === HERO_PLATTER_ID ? (
+              <div key={'platter-' + item.platterNumber} style={{ background: '#F4F5F0', padding: 16, borderLeft: '4px solid #008C45', width: '100%', marginBottom: 10 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <strong style={{ color: '#008C45' }}>{item.name}</strong>
+                </div>
+                <div style={{ fontSize: 12, color: '#555', margin: '4px 0 8px' }}>{platterHeroCount(item.platterItems)} heroes</div>
+                {item.platterItems.map((line, i) => (
+                  <div key={i} style={{ padding: '7px 0', borderTop: '1px solid #ddd', fontSize: 13 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+                      <span style={{ minWidth: 0 }}><strong>{line.name}</strong> × {line.quantity}</span>
+                      <strong style={{ flexShrink: 0 }}>${platterLineTotal(line).toFixed(2)}</strong>
+                    </div>
+                    {!!line.addons.length && <div style={{ color: '#555', fontSize: 12, marginTop: 3 }}>{platterAddonsText(line)}</div>}
+                  </div>
+                ))}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #ddd', paddingTop: 8, gap: 6, flexWrap: 'wrap' }}>
+                  <strong style={{ color: '#008C45', fontSize: 14 }}>Platter Total: ${item.total.toFixed(2)}</strong>
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <button type="button" onClick={() => openHeroPlatter(item)} style={{ fontSize: 13, padding: '6px 8px' }}>Edit</button>
+                    <button type="button" onClick={() => setCart(prev => prev.filter(entry => entry.id !== HERO_PLATTER_ID || entry.platterNumber !== item.platterNumber))} style={{ fontSize: 13, padding: '6px 8px', color: '#CD212A' }}>Remove</button>
+                  </div>
+                </div>
+              </div>
+            ) : (
               <div key={idx} style={{ background: '#F4F5F0', padding: 16, width: '100%', boxSizing: 'border-box', borderRadius: 0, marginBottom: 10 }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'nowrap', overflowX: 'auto', maxWidth: '100%', WebkitOverflowScrolling: 'touch', paddingBottom: 2 }}>
