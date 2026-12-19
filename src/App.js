@@ -221,7 +221,6 @@ const items = [
   { id: 'dessert15', name: 'Large Black & White Cookie', price: 3.0, category: 'Desserts' },
 
   { id: 'grocery1', name: 'Fresh Mozzarella', price: 6.5, category: 'Grocery Items' },
-  { id: 'grocery2', name: '3 for $17 Mozzarella', price: 17.0, category: 'Grocery Items' },
   { id: 'grocery3', name: '8oz Smoked Mozzarella', price: 3.75, category: 'Grocery Items' },
   { id: 'grocery4', name: 'Smoked Mozzarella', price: 7.0, category: 'Grocery Items' },
   { id: 'grocery5', name: '8oz Regular Ciliegine', price: 5.0, category: 'Grocery Items' },
@@ -1271,8 +1270,12 @@ function App() {
   const appetizerSpecialCount = cart.filter(item => ['A3', 'A4', 'A5', 'A6', 'A7'].includes(item.id) && item.category === 'Appetizers' && item.price === 1.5 && item.manualPrice == null).length;
   const appetizerSpecialGroups = Math.floor(appetizerSpecialCount / 5);
   const appetizerSpecialDiscount = appetizerSpecialGroups * 1.5;
+  // Fresh Mozzarella: every three regularly priced units cost $17 ($2.50 off).
+  const mozzarellaSpecialCount = cart.filter(item => item.id === 'grocery1' && item.category === 'Grocery Items' && item.price === 6.5 && item.manualPrice == null).length;
+  const mozzarellaSpecialGroups = Math.floor(mozzarellaSpecialCount / 3);
+  const mozzarellaSpecialDiscount = mozzarellaSpecialGroups * 2.5;
   const pricedCart = cart.map(item => applyCustomerPrice(item, customerProgram));
-  const rawSubtotal = pricedCart.reduce((sum, item) => sum + item.total, 0) - appetizerSpecialDiscount;
+  const rawSubtotal = pricedCart.reduce((sum, item) => sum + item.total, 0) - appetizerSpecialDiscount - mozzarellaSpecialDiscount;
   const subtotal = manualSubtotal ? parseFloat(manualSubtotal) || 0 : rawSubtotal;
   const tip = Number(customTip);
   const delivery = Math.max(0, Number(deliveryFee) || 0);
@@ -1405,6 +1408,7 @@ const finalTotal = subtotalWithTax + serviceFee;
       ...item.platterItems.map(line => ({ quantity: line.quantity, description: line.name + (line.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount: platterLineTotal(line) }))
     ] : [{quantity:item.quantity, description:item.name.replace(/^(.*?) \((\d+)\s*ft(?:, (Pan|Tray|Cutting Board))?\)$/i,(_,name,feet,pack)=>`${feet}FT ${name}${pack && pack!=='Cutting Board'?' '+pack:''}`).replace(/^(.*?) \((Full Tray|Half Tray|Full|Half|Large|Small)\)$/i,(_,name,size)=>`${size.replace(/Half Tray|Half/i,'1/2').replace(/Full Tray/i,'Full')} ${name}`) + (item.addons || []).map(a => `; ${a.name} x${a.qty}`).join(''), amount:item.total}]);
     if (appetizerSpecialDiscount) rows.push({quantity:'',description:'5 for $6 Special',amount:-appetizerSpecialDiscount});
+    if (mozzarellaSpecialDiscount) rows.push({quantity:'',description:'3 for $17 Mozzarella Special',amount:-mozzarellaSpecialDiscount});
     if (manualSubtotal && Math.abs(subtotal-rawSubtotal)>0.00001) rows.push({quantity:'',description:'Manual subtotal adjustment',amount:subtotal-rawSubtotal});
     if (urbanAirDiscount) rows.push({quantity:'',description:'Urban Air Discount (10%)',amount:-urbanAirDiscount});
     const deposit = Math.max(0, Number(invoiceFields.deposit)||0);
@@ -2033,6 +2037,7 @@ return (
                 </label>
               </div>
               {appetizerSpecialGroups > 0 && <p style={{ color: '#008C45', fontWeight: 600 }}>5 for $6 Special × {appetizerSpecialGroups}: −${appetizerSpecialDiscount.toFixed(2)}{manualSubtotal ? ' (manual subtotal overrides)' : ''}</p>}
+              {mozzarellaSpecialGroups > 0 && <p style={{ color: '#008C45', fontWeight: 600 }}>3 for $17 Mozzarella Special × {mozzarellaSpecialGroups}: −${mozzarellaSpecialDiscount.toFixed(2)}{manualSubtotal ? ' (manual subtotal overrides)' : ''}</p>}
               {isUrbanAir && <p>Urban Air Discount (10%): −${urbanAirDiscount.toFixed(2)}</p>}
               {isUrbanAir && <p>Subtotal After Discount: ${subtotalAfterDiscount.toFixed(2)}</p>}
               <p>Subtotal with Tip &amp; Delivery Fee: ${subtotalWithTipAndDelivery.toFixed(2)}</p>
