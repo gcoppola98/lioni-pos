@@ -1599,7 +1599,7 @@ return (
         </div>
       )}
 
-      {(selectedItem?.category === 'Platters – Catering' || selectedItem?.id === 'bread8' || selectedItem?.appetizerSize) && (
+      {!selectedItem?.heroPackage && (selectedItem?.category === 'Platters – Catering' || selectedItem?.id === 'bread8' || selectedItem?.appetizerSize) && (
         <div className="lioni-overlay" onClick={(e) => { if (e.target === e.currentTarget) { setSelectedItem(null); setEditIndex(null); } }} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
           <div className="lioni-dialog" style={{ background: '#fff', borderRadius: 16, padding: 20, width: '90%', maxWidth: 390, boxShadow: '0 4px 16px rgba(0,0,0,.2)' }}>
             <h2 style={{ marginTop: 0 }}>Customize {selectedItem.name}</h2>
