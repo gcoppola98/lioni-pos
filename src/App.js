@@ -653,12 +653,6 @@ function downloadLioniInvoice(fields, rows, totals) {
 // Each platter stays a single cart entry; the heroes inside it have their
 // own quantities, add-ons, and optional per-hero base-price overrides.
 const HERO_PLATTER_ID = 'HERO_PLATTER';
-const menuCardSize = name => {
-  if (/^#\d+[A-Z]?(?:\s*\([^)]*\))?$/i.test(name)) return 'compact';
-  const longestWord = Math.max(...name.split(/\s+/).map(word => word.length));
-  if (name.length >= 34 || longestWord >= 16) return 'wide-long';
-  return name.length >= 19 || longestWord >= 10 ? 'wide' : 'compact';
-};
 // Contract prices apply only to listed straight 2FT and 3FT party heroes.
 // Keep regular prices in cart state so unchecking Melody restores them.
 const MELODY_PRICES = {
@@ -994,6 +988,16 @@ function App() {
     const searchable = normalizeItemSearch([item.name, item.id, item.description].filter(Boolean).join(' '));
     return normalizedSearch.split(/\s+/).every(word => searchable.includes(word));
   });
+
+  // Preserve menu order while keeping compact hero tiles and larger item
+  // tiles on separate, consistent grids, even on the home screen.
+  const menuCardGroups = filteredItems.reduce((groups, item) => {
+    const compact = item.id === HERO_PLATTER_ID || isHeroItem(item) || item.category === 'Party Heroes – Catering';
+    const last = groups[groups.length - 1];
+    if (last && last.compact === compact) last.items.push(item);
+    else groups.push({ compact, items: [item] });
+    return groups;
+  }, []);
 
   const getItemCountInCategory = (cat) => {
     if (cat === 'All') return items.length;
@@ -1435,18 +1439,18 @@ return (
         .lioni-pos-root input, .lioni-pos-root select, .lioni-pos-root textarea { max-width: 100%; min-width: 0; }
         .lioni-pos-root .lioni-overlay { padding: 12px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
         .lioni-pos-root .lioni-dialog { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-        .lioni-pos-root .lioni-menu-grid { grid-auto-flow: row; min-width: 0; }
+        .lioni-menu-sections { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+        .lioni-pos-root .lioni-menu-grid { display: grid; gap: 12px; min-width: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 100px), 1fr)); }
+        .lioni-pos-root .lioni-menu-grid--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); grid-auto-rows: minmax(108px, 1fr); }
         .lioni-menu-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; min-width: 0; line-height: 1.22; text-align: left; }
         .lioni-menu-card > strong { display: block; width: 100%; min-width: 0; max-width: 100%; font-size: 16px; overflow-wrap: anywhere; word-break: normal; }
         .lioni-menu-card > div { min-width: 0; max-width: 100%; font-size: 16px; overflow-wrap: anywhere; }
-        .lioni-menu-card--wide, .lioni-menu-card--wide-long { grid-column: span 2; gap: 3px; }
-        .lioni-menu-card--wide-long > strong { font-size: 14px; line-height: 1.28; }
-        .lioni-menu-card--wide > strong { font-size: 15px; }
-        @media (max-width: 260px) {
-          .lioni-menu-card--wide, .lioni-menu-card--wide-long { grid-column: span 1; }
-        }
+        .lioni-menu-grid--large .lioni-menu-card { gap: 4px; padding: 14px !important; }
+        .lioni-menu-grid--large .lioni-menu-card > strong { font-size: 16px; line-height: 1.28; }
         @media (max-width: 600px) {
           .lioni-pos-root { padding: 12px !important; }
+          .lioni-pos-root .lioni-menu-grid--large { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+          .lioni-menu-grid--large .lioni-menu-card { padding: 12px !important; }
           .lioni-pos-root .lioni-overlay { align-items: center; height: 100dvh; }
           .lioni-pos-root .lioni-dialog { width: 100% !important; max-height: calc(100dvh - 24px) !important; padding: 16px !important; overflow-y: auto; -webkit-overflow-scrolling: touch; }
           .lioni-pos-root button { touch-action: manipulation; }
@@ -1480,20 +1484,24 @@ return (
         ))}
       </div>
 
-      <div className="lioni-menu-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 100px), 1fr))', gap: 12 }}>
-        {filteredItems.map(item => item.id === HERO_PLATTER_ID ? (
+      <div className="lioni-menu-sections">
+        {menuCardGroups.map(group => (
+          <div key={group.items[0].id} className={'lioni-menu-grid' + (group.compact ? ' lioni-menu-grid--compact' : ' lioni-menu-grid--large')}>
+        {group.items.map(item => item.id === HERO_PLATTER_ID ? (
           <button key={item.id} type="button" onClick={() => openHeroPlatter()} style={{ padding: 10, borderRadius: 8, background: '#fff', border: '2px solid #008C45', textAlign: 'left', color: '#008C45', fontSize: 16 }}>
             <strong>Hero Platter</strong>
           </button>
         ) : (
           <div
             key={item.id}
-            className={'lioni-menu-card lioni-menu-card--' + menuCardSize(item.name)}
+            className='lioni-menu-card'
             style={{ padding: 10, borderRadius: 8, background: '#ffffff', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', cursor: 'pointer' }}
             onClick={() => openCustomization(item)}
           >
             <strong>{item.name}</strong>
             {((!["Hot Food – Catering", "Platters – Catering", "Salads – Catering", "Breakfast – Catering"].includes(item.category) && item.id !== "bread8" && !item.appetizerSize && !item.waterSizes) || item.fixedPrice != null) && <div>{item.category === "Party Heroes – Catering" ? `$${item.pricePerFoot.toFixed(2)}/ft` : `$${item.price.toFixed(2)}`}</div>}
+          </div>
+        ))}
           </div>
         ))}
       </div>
