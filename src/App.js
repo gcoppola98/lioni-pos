@@ -246,6 +246,7 @@ const items = [
   { id: "PH_4", wheelPrices: { 3: 99, 4: 129 }, name: "Basic", pricePerFoot: 25, category: "Party Heroes – Catering", description: "Boars Ham, Turkey, Roast Beef, American Cheese, Shredded Iceberg Lettuce & Tomato" },
   { id: "PH_5", wheelPrices: { 3: 109, 4: 139 }, name: "Grilled Classic", pricePerFoot: 35, category: "Party Heroes – Catering", description: "Grilled Chicken Cutlets, Lioni Fresh Mozzarella, Roasted Peppers, Extra Virgin Olive Oil, Salt & Pepper" },
   { id: "PH_6", wheelPrices: { 3: 99, 4: 129 }, name: "Eggplant Classic", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Breaded Eggplant, Lioni Fresh Mozzarella, Roasted Peppers & Extra Virgin Olive Oil" },
+  { id: "PH_GRILLED_VEGGIES", name: "Grilled Veggies", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Grilled vegetables" },
   { id: "PH_7", wheelPrices: { 3: 99, 4: 129 }, name: "Grilled Veggie Deluxe", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Grilled Marinated Vegetables (Yellow Squash, Green Squash, Carrots, Red Onions, Green Pepper, Mushrooms) w/ Lioni Fresh Mozzarella & Balsamic Vinegar" },
   { id: "PH_8", wheelPrices: { 3: 99, 4: 129 }, name: "Charlie Tuna", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Tuna Salad, Shredded Iceberg Lettuce, Tomato, Sliced Onion, Salt & Pepper" },
   { id: "PH_9", name: "15th Ave Special", pricePerFoot: 50, category: "Party Heroes – Catering", description: "Prosciutto Di Parma, Capicola, Genoa Salami, Pepper Ham, Lioni Fresh Mozzarella, Roasted Peppers & Extra Virgin Olive Oil" },
@@ -400,30 +401,10 @@ const items = [
   { id: "PH_158", name: "#11A", pricePerFoot: 30, category: "Party Heroes – Catering", description: "Joe Pepitone — Lioni Smoked Mozaarella, Fried Eggplant, Roasted Peppers, Olive Oil, Balsamic Vinegar, Oregano, Salt And Pepper" },
 
 
-  { id: "ML_1", name: "American", category: "Melody Lanes – Catering", smallPrice: 40, largePrice: 57, price: 40 },
-  { id: "ML_2", name: "Italian", category: "Melody Lanes – Catering", smallPrice: 40, largePrice: 57, price: 40 },
-  { id: "ML_3", name: "Basic", category: "Melody Lanes – Catering", smallPrice: 40, largePrice: 57, price: 40 },
-  { id: "ML_4", name: "Grilled Veggies", category: "Melody Lanes – Catering", smallPrice: 40, largePrice: 57, price: 40 },
-  { id: "ML_5", name: "Classic", category: "Melody Lanes – Catering", smallPrice: 43, largePrice: 63, price: 43 },
-  { id: "ML_6", name: "Grilled Classic", category: "Melody Lanes – Catering", smallPrice: 43, largePrice: 63, price: 43 },
-  { id: "ML_7", name: "Eggplant Classic", category: "Melody Lanes – Catering", smallPrice: 43, largePrice: 63, price: 43 },
-  { id: "ML_8", name: "GVD", category: "Melody Lanes – Catering", smallPrice: 43, largePrice: 63, price: 43 },
 
-  {"id": "UA_15", "name": "6 Heroes/Cut in 4/Tray", "category": "Urban Air – Catering", "price": 105, "heroPackage": true},
-  {"id": "UA_1", "name": "1/2 Tray Baked Ziti", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
-  {"id": "UA_2", "name": "1/2 Tray Caesar Salad", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
-  {"id": "UA_3", "name": "1/2 Tray Cavatelli & Broccoli", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_4", "name": "1/2 Tray Chicken Francese", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_5", "name": "1/2 Tray Chicken Marsala", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_6", "name": "1/2 Tray Chicken Parm", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_7", "name": "1/2 Tray Eggplant Parm", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
-  {"id": "UA_8", "name": "1/2 Tray Eggplant Rollatini", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_9", "name": "1/2 Tray Meatballs (Sauce)", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_10", "name": "1/2 Tray Penne Vodka", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
-  {"id": "UA_11", "name": "1/2 Tray Sausage & Peppers", "category": "Urban Air – Catering", "price": 65, "fixedPrice": 65},
-  {"id": "UA_12", "name": "1/2 Tray Stuffed Shells", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
-  {"id": "UA_13", "name": "1/2 Tray Tossed Salad", "category": "Urban Air – Catering", "price": 25, "fixedPrice": 25},
-  {"id": "UA_14", "name": "Bruschetta Platter", "category": "Urban Air – Catering", "price": 50, "fixedPrice": 50},
+  { id: "UA_15", name: "Urban Air Hero Platter (6 Heroes/Cut in 4/Tray)", category: "Platters – Catering", price: 105, fixedPrice: 105, heroPackage: true },
+  {"id": "UA_3", "name": "1/2 Tray Cavatelli & Broccoli", "category": "Hot Food – Catering", "price": 65, "fixedPrice": 65},
+  {"id": "UA_14", "name": "Bruschetta Platter", "category": "Platters – Catering", "price": 50, "fixedPrice": 50},
   {"id": "SAL_1", "name": "Tossed Salad", "category": "Salads – Catering", "price": 25, "halfPrice": 25, "fullPrice": 40, "deepPrice": 65},
   {"id": "SAL_2", "name": "Caesar Salad", "category": "Salads – Catering", "price": 50, "halfPrice": 50, "fullPrice": 75, "deepPrice": 125},
   {"id": "SAL_3", "name": "Tri Color Pasta Salad", "category": "Salads – Catering", "price": 50, "halfPrice": 50, "fullPrice": 95, "deepPrice": 140},
@@ -603,7 +584,7 @@ const specialCustomAddons = [
   { name: 'Just Proscuitto or Veal (No Cheese)', price: 16 },
 ];
 
-const categories = ['All', 'Regular Heroes', 'Smoked Mozzarella Heroes', '"P" Heroes', 'Chips', 'Bread Items', 'Appetizers', "Kid's Menu", 'Beverages', 'Desserts', 'Grocery Items', 'Milk', 'Party Heroes – Catering', 'Hot Food – Catering', 'Platters – Catering', 'Salads – Catering', 'Breakfast – Catering', 'Urban Air – Catering', 'Melody Lanes – Catering'];
+const categories = ['All', 'Regular Heroes', 'Smoked Mozzarella Heroes', '"P" Heroes', 'Chips', 'Bread Items', 'Appetizers', "Kid's Menu", 'Beverages', 'Desserts', 'Grocery Items', 'Milk', 'Party Heroes – Catering', 'Hot Food – Catering', 'Platters – Catering', 'Salads – Catering', 'Breakfast – Catering'];
 
 // Dependency-free PDF writer; coordinates are in points on US Letter.
 function downloadLioniInvoice(fields, rows, totals) {
@@ -673,6 +654,28 @@ function downloadLioniInvoice(fields, rows, totals) {
 // Each platter stays a single cart entry; the heroes inside it have their
 // own quantities, add-ons, and optional per-hero base-price overrides.
 const HERO_PLATTER_ID = 'HERO_PLATTER';
+// Contract prices apply only to listed straight 2FT and 3FT party heroes.
+// Keep regular prices in cart state so unchecking Melody restores them.
+const MELODY_PRICES = {
+  PH_1: { 2: 40, 3: 57 }, PH_2: { 2: 40, 3: 57 },
+  PH_4: { 2: 40, 3: 57 }, PH_GRILLED_VEGGIES: { 2: 40, 3: 57 },
+  PH_3: { 2: 43, 3: 63 }, PH_5: { 2: 43, 3: 63 },
+  PH_6: { 2: 43, 3: 63 }, PH_7: { 2: 43, 3: 63 },
+};
+const melodyContractPrice = (item, feet, wheel) =>
+  item.category === 'Party Heroes – Catering' && !wheel ? MELODY_PRICES[item.id]?.[feet] : undefined;
+function partyHeroPrice(item, feet, wheel, trayOrPan, program = '') {
+  const contract = program === 'melody' ? melodyContractPrice(item, feet, wheel) : undefined;
+  if (contract != null) return contract;
+  return wheel && item.wheelPrices ? item.wheelPrices[feet] :
+    (item.pricePerFoot + (feet === 4 ? 2 : 0)) * feet + (trayOrPan ? 0 : 3);
+}
+const applyCustomerPrice = (item, program) => {
+  const contract = program === 'melody' ? melodyContractPrice(item, item.feet, item.partyHeroWheel) : undefined;
+  if (contract == null) return item;
+  const addonsTotal = (item.addons || []).reduce((sum, addon) => sum + addon.price * addon.qty, 0);
+  return { ...item, price: contract, total: contract + addonsTotal };
+};
 const platterMoney = value => Math.round((Number(value) || 0) * 100) / 100;
 const platterUnitTotal = line => platterMoney((line.manualPrice ?? line.price) +
   (line.addons || []).reduce((sum, addon) => sum + addon.price * addon.qty, 0));
@@ -705,6 +708,11 @@ function HeroPlatterBuilder({ number, initialItems, editing, catalog, normalizeS
   const [editor, setEditor] = useState(null);
   const [addonQuery, setAddonQuery] = useState('');
   const [openAddons, setOpenAddons] = useState([]);
+  useEffect(() => {
+    const onEscape = event => { if (event.key === 'Escape') onCancel(); };
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, [onCancel]);
   const selectedCount = platterHeroCount(lines);
   const total = platterTotal(lines);
   const matches = catalog.filter(item => {
@@ -756,11 +764,13 @@ function HeroPlatterBuilder({ number, initialItems, editing, catalog, normalizeS
     </div>
   );
   return (
-    <div className="lioni-overlay hp-overlay">
+    <div className="lioni-overlay hp-overlay" onClick={e => { if (e.target === e.currentTarget) onCancel(); }}>
+      <button className="hp-backdrop" type="button" aria-label="Close Hero Platter" onPointerDown={onCancel} onClick={onCancel} />
       <div className="lioni-dialog hp-dialog" role="dialog" aria-modal="true" aria-label={'Hero Platter #' + number}>
         <style>{`
-          .lioni-pos-root .hp-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.4); backdrop-filter: blur(4px); }
-          .lioni-pos-root .hp-dialog { background: white; width: min(100%, 560px); height: min(90dvh, 780px); max-height: calc(100dvh - 24px); border-radius: 16px; padding: 0 !important; overflow: hidden !important; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+          .lioni-pos-root .hp-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; padding: 18px; overflow: hidden; }
+          .lioni-pos-root .hp-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.4); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); cursor: default; }
+          .lioni-pos-root .hp-dialog { position: relative; z-index: 1; background: white; width: min(100%, 560px); height: min(86dvh, 750px); max-height: calc(100dvh - 36px); border-radius: 16px; padding: 0 !important; overflow: hidden !important; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
           .hp-head, .hp-foot { flex-shrink: 0; padding: 13px 16px; background: #F4F5F0; }
           .hp-head { border-bottom: 1px solid #ddd; }
           .hp-foot { border-top: 1px solid #ddd; }
@@ -779,7 +789,7 @@ function HeroPlatterBuilder({ number, initialItems, editing, catalog, normalizeS
           .hp-item-name { min-width: 0; flex: 1; overflow-wrap: anywhere; }
           .hp-cats { display: flex; gap: 5px; flex-wrap: wrap; margin: 8px 0; }
           .hp-cats button { min-height: 34px; padding: 5px 8px; }
-          @media(max-width: 600px) { .hp-head,.hp-foot,.hp-body { padding-left: 12px; padding-right: 12px; } .lioni-pos-root .hp-dialog { height: calc(100dvh - 24px); } }
+          @media(max-width: 600px) { .hp-head,.hp-foot,.hp-body { padding-left: 12px; padding-right: 12px; } .lioni-pos-root .hp-dialog { height: calc(100dvh - 36px); max-height: calc(100dvh - 36px) !important; } }
         `}</style>
         <div className="hp-head">
           <div className="hp-row">
@@ -877,7 +887,7 @@ function App() {
   const [invoiceFields, setInvoiceFields] = useState({name:"",address:"",date:"",phone:"",phone2:"",time:"",room:"",people:"",deposit:"",notes:""});
   const [cart, setCart] = useState([]);
   const [platterDraft, setPlatterDraft] = useState(null);
-  const [melodySize, setMelodySize] = useState('2');
+  const [customerProgram, setCustomerProgram] = useState('');
   const [urbanHeroOption, setUrbanHeroOption] = useState('Regular / No Tuna');
   const [partyHeroFeet, setPartyHeroFeet] = useState(2);
   const [partyHeroWheel, setPartyHeroWheel] = useState(false);
@@ -1019,17 +1029,7 @@ function App() {
       setEditIndex(index);
       return;
     }
-    if (item.category === 'Melody Lanes – Catering') {
-      setSelectedItem(item);
-      setEditIndex(index);
-      setMelodySize(item.melodySize || '2');
-      return;
-    }
-    if (item.category === 'Urban Air – Catering') {
-      if (!item.heroPackage && index === null) {
-        setCart(prev => [...prev, { ...item, total: item.price, addons: [] }]);
-        return;
-      }
+    if (item.heroPackage) {
       setSelectedItem(item);
       setEditIndex(index);
       setUrbanHeroOption(item.urbanHeroOption || 'Regular / No Tuna');
@@ -1120,24 +1120,8 @@ function App() {
       setHeroQuantity(1);
       return;
     }
-    if (selectedItem.category === 'Melody Lanes – Catering') {
-      const price = melodySize === '3' ? selectedItem.largePrice : selectedItem.smallPrice;
-      const item = { ...selectedItem, melodySize, price, total: price, addons: [], name: `${selectedItem.name} (${melodySize}FT)` };
-      setCart(prev => {
-        const copies = Array.from({ length: heroQuantity }, () => ({ ...item }));
-        if (editIndex === null) return [...prev, ...copies];
-        const updated = [...prev];
-        updated.splice(editIndex, 1, ...copies);
-        return updated;
-      });
-      setSelectedItem(null);
-      setEditIndex(null);
-      setHeroQuantity(1);
-      return;
-    }
-
-    if (selectedItem.category === 'Urban Air – Catering') {
-      const urbanItem = { ...selectedItem, urbanHeroOption, price: 105, total: 105, addons: [], name: `6 Heroes/Cut in 4/Tray (${urbanHeroOption})` };
+    if (selectedItem.heroPackage) {
+      const urbanItem = { ...selectedItem, urbanHeroOption, price: 105, total: 105, addons: [], name: `Urban Air Hero Platter (6 Heroes/Cut in 4/Tray) — ${urbanHeroOption}` };
       setCart(prev => {
         const copies = Array.from({ length: heroQuantity }, () => ({ ...urbanItem }));
         if (editIndex === null) return [...prev, ...copies];
@@ -1222,9 +1206,7 @@ function App() {
       const feet = partyHeroFeet;
       const isWheel = partyHeroWheel && Boolean(selectedItem.wheelPrices);
       const tray = partyHeroTray || partyHeroPan || isWheel;
-      const price = isWheel
-        ? selectedItem.wheelPrices[feet]
-        : (selectedItem.pricePerFoot + (feet === 4 ? 2 : 0)) * feet + (tray ? 0 : 3);
+      const price = partyHeroPrice(selectedItem, feet, isWheel, tray);
       const baseName = selectedItem.name.replace(/ \(\d ft(?:, Pan|, Tray|, Cutting Board)\)$/, '').replace(/ \(\dFT Wheel\)$/, '');
       const partyItem = { ...selectedItem, feet, partyTray: partyHeroTray, partyPan: partyHeroPan, partyHeroWheel: isWheel, price, total: price, addons: [], name: isWheel ? `${baseName} (${feet}FT Wheel)` : `${baseName} (${feet} ft${partyHeroPan ? ', Pan' : partyHeroTray ? ', Tray' : ', Cutting Board'})` };
       setCart(prev => {
@@ -1289,31 +1271,32 @@ function App() {
   const appetizerSpecialCount = cart.filter(item => ['A3', 'A4', 'A5', 'A6', 'A7'].includes(item.id) && item.category === 'Appetizers' && item.price === 1.5 && item.manualPrice == null).length;
   const appetizerSpecialGroups = Math.floor(appetizerSpecialCount / 5);
   const appetizerSpecialDiscount = appetizerSpecialGroups * 1.5;
-  const rawSubtotal = cart.reduce((sum, item) => sum + item.total, 0) - appetizerSpecialDiscount;
+  const pricedCart = cart.map(item => applyCustomerPrice(item, customerProgram));
+  const rawSubtotal = pricedCart.reduce((sum, item) => sum + item.total, 0) - appetizerSpecialDiscount;
   const subtotal = manualSubtotal ? parseFloat(manualSubtotal) || 0 : rawSubtotal;
   const tip = Number(customTip);
   const delivery = Math.max(0, Number(deliveryFee) || 0);
-  // Urban Air contract: always 10% off its items, including manually adjusted prices.
-  const urbanAirSubtotal = cart.reduce((sum, item) => sum + (item.category === 'Urban Air – Catering' ? item.total : 0), 0);
-  const urbanAirDiscount = Math.round(urbanAirSubtotal * 0.10 * 100) / 100;
+  // Urban Air discount is order-wide on food/items, not on tips or delivery.
+  const isUrbanAir = customerProgram === 'urban';
+  const exemptOnly = customerProgram === 'urban' || customerProgram === 'melody';
+  const effectiveTaxExempt = taxExempt || exemptOnly;
+  const urbanAirDiscount = isUrbanAir ? Math.round(Math.max(0, subtotal) * 0.10 * 100) / 100 : 0;
   const subtotalAfterDiscount = subtotal - urbanAirDiscount;
   const subtotalWithTipAndDelivery = subtotalAfterDiscount + tip + delivery;
-  // Urban Air is always tax-exempt, even when the global tax-exempt switch is off.
-  // For mixed carts, only non-Urban Air items are taxable. Delivery/tip on
-  // Urban Air-only orders also remain tax-exempt.
-  const melodySubtotal = cart.reduce((sum, item) => sum + (item.category === 'Melody Lanes – Catering' ? item.total : 0), 0);
-  const nonUrbanSubtotal = Math.max(0, subtotal - urbanAirSubtotal - melodySubtotal);
-  const exemptOnly = cart.length > 0 && cart.every(item => ['Urban Air – Catering', 'Melody Lanes – Catering'].includes(item.category));
-  const taxableSubtotal = nonUrbanSubtotal > 0 ? nonUrbanSubtotal + tip + delivery : 0;
-  const tax = taxExempt ? 0 : taxableSubtotal * 0.08875;
+  const taxableSubtotal = subtotal > 0 ? subtotal + tip + delivery : 0;
+  const tax = effectiveTaxExempt ? 0 : taxableSubtotal * 0.08875;
   const subtotalWithTax = subtotalWithTipAndDelivery + tax;
-  // Urban Air items are exempt from the 3.95% service fee as well.
-  // In mixed carts, charge the fee only on non-Urban Air items (and
-  // applicable tax, tip and delivery), never on the Urban Air portion.
-  const serviceFeeBase = nonUrbanSubtotal > 0 ? nonUrbanSubtotal + tip + delivery + tax : 0;
-  const serviceFee = serviceFeeBase * 0.0395;
-  
+  const serviceFeeBase = subtotal > 0 ? subtotal + tip + delivery + tax : 0;
+  const serviceFee = exemptOnly ? 0 : serviceFeeBase * 0.0395;
+
+  function toggleCustomerProgram(program, checked) {
+    // A single order can use at most one customer contract.
+    setCustomerProgram(checked ? program : '');
+    setManualSubtotal('');
+  }
+
   function clearCart() {
+    setCustomerProgram('');
     setTaxExempt(false);
     setManualSubtotal('');
     setCart([]);
@@ -1413,7 +1396,7 @@ function App() {
     });
   }
 
-  const groupedCart = groupCartItems(cart);
+  const groupedCart = groupCartItems(pricedCart);
 
 const finalTotal = subtotalWithTax + serviceFee;
   function generateInvoice() {
@@ -1454,7 +1437,7 @@ return (
           <img src={`${process.env.PUBLIC_URL}/lioni-pos-logo.png`} alt="Lioni POS — Home" style={{ display: 'block', width: 'clamp(150px, 35vw, 250px)', height: 'auto', maxWidth: '100%', objectFit: 'contain' }} />
         </button>
         <button onClick={() => setShowCart(true)} style={{ position: 'relative', flexShrink: 0, background: '#008C45', color: '#fff', border: 'none', borderRadius: 20, padding: '6px 12px', fontSize: 14 }}>
-          🛒 {cart.length} • ${subtotal.toFixed(2)}
+          🛒 {cart.length} • ${subtotalAfterDiscount.toFixed(2)}
         </button>
       </div>
 
@@ -1477,8 +1460,6 @@ return (
         ))}
       </div>
 
-      {activeCategory === 'Melody Lanes – Catering' && <p style={{ margin: '0 0 12px', fontWeight: 600 }}>Always tax exempt · No service fee · Delivery fee when applicable</p>}
-      {activeCategory === 'Urban Air – Catering' && <p style={{ margin: '0 0 12px', fontWeight: 600 }}>Always 10% off Urban Air items · Always tax exempt · No service fee · $15 delivery fee when delivery applies</p>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 100px), 1fr))', gap: 12 }}>
         {filteredItems.map(item => item.id === HERO_PLATTER_ID ? (
           <button key={item.id} type="button" onClick={() => openHeroPlatter()} style={{ padding: 10, borderRadius: 8, background: '#fff', border: '2px solid #008C45', textAlign: 'left', color: '#008C45', fontSize: 16 }}>
@@ -1491,48 +1472,16 @@ return (
             onClick={() => openCustomization(item)}
           >
             <strong>{item.name}</strong>
-            {((!["Hot Food – Catering", "Platters – Catering", "Salads – Catering", "Breakfast – Catering", "Melody Lanes – Catering"].includes(item.category) && item.id !== "bread8" && !item.appetizerSize && !item.waterSizes) || item.fixedPrice != null) && <div>{item.category === "Party Heroes – Catering" ? `$${item.pricePerFoot.toFixed(2)}/ft` : `$${item.price.toFixed(2)}`}</div>}
+            {((!["Hot Food – Catering", "Platters – Catering", "Salads – Catering", "Breakfast – Catering"].includes(item.category) && item.id !== "bread8" && !item.appetizerSize && !item.waterSizes) || item.fixedPrice != null) && <div>{item.category === "Party Heroes – Catering" ? `$${item.pricePerFoot.toFixed(2)}/ft` : `$${item.price.toFixed(2)}`}</div>}
           </div>
         ))}
       </div>
 
-      {selectedItem?.category === 'Melody Lanes – Catering' && (
-        <div className="lioni-overlay" onClick={(e) => { if (e.target === e.currentTarget) { setSelectedItem(null); setEditIndex(null); } }} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(4px)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
-          <div className="lioni-dialog" style={{ background: '#fff', borderRadius: 16, padding: 20, width: '90%', maxWidth: 390, boxSizing: 'border-box' }}>
-            <h2 style={{ marginTop: 0 }}>Customize {selectedItem.name}</h2>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, margin: '16px 0', flexWrap: 'wrap' }}>
-              <strong>Quantity</strong>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <button type="button" onClick={() => setHeroQuantity(q => Math.max(1, q - 1))} disabled={heroQuantity === 1} style={{ minWidth: 42, minHeight: 42, borderRadius: 8, fontSize: 20 }}>−</button>
-                <strong style={{ minWidth: 24, textAlign: 'center' }}>{heroQuantity}</strong>
-                <button type="button" onClick={() => setHeroQuantity(q => Math.min(99, q + 1))} style={{ minWidth: 42, minHeight: 42, borderRadius: 8, fontSize: 20 }}>+</button>
-              </div>
-            </div>
-            <div role="radiogroup" aria-label="Select hero size" style={{ marginTop: 14 }}>
-              <strong style={{ display: 'block', marginBottom: 8 }}>Select Hero Size</strong>
-              {[{ feet: 2, price: selectedItem.smallPrice }, { feet: 3, price: selectedItem.largePrice }].map(option => (
-                <label key={option.feet} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px', marginBottom: 8, border: `2px solid ${melodySize === String(option.feet) ? '#008C45' : '#ddd'}`, borderRadius: 10, cursor: 'pointer', background: melodySize === String(option.feet) ? '#f0faf4' : '#fff' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <input type="radio" name="melodySize" value={option.feet} checked={melodySize === String(option.feet)} onChange={() => setMelodySize(String(option.feet))} style={{ accentColor: '#008C45', width: 18, height: 18 }} />
-                    <strong>{option.feet} Foot Hero</strong>
-                  </span>
-                  <strong>${option.price.toFixed(2)}</strong>
-                </label>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 8 }}>
-              <button onClick={saveToCart} style={{ background: '#008C45', color: 'white', border: 0, borderRadius: 7, padding: '9px 14px' }}>{editIndex === null ? `Add ${heroQuantity} to Cart` : `Save ${heroQuantity} to Cart`}</button>
-              <button onClick={() => { setSelectedItem(null); setEditIndex(null); }} style={{ border: '1px solid #ccc', borderRadius: 7, padding: '9px 14px' }}>Cancel</button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {selectedItem?.category === 'Urban Air – Catering' && (
+      {selectedItem?.heroPackage && (
         <div className="lioni-overlay" onClick={(e) => { if (e.target === e.currentTarget) { setSelectedItem(null); setEditIndex(null); } }} style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000 }}>
           <div className="lioni-dialog" style={{ background: '#fff', borderRadius: 16, padding: 20, width: '90%', maxWidth: 390, maxHeight: '85vh', overflowY: 'auto' }}>
-            <h2 style={{ marginTop: 0 }}>6 Heroes/Cut in 4/Tray</h2>
-            <p>Package price: $105.00 before Urban Air 10% discount</p>
+            <h2 style={{ marginTop: 0 }}>Urban Air Hero Platter (6 Heroes/Cut in 4/Tray)</h2>
+            <p>Package price: $105.00{isUrbanAir ? ' before Urban Air 10% discount' : ''}</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
               <strong>Quantity</strong>
               <button onClick={() => setHeroQuantity(q => Math.max(1, q - 1))}>−</button>
@@ -1544,7 +1493,7 @@ return (
               {['Regular / No Tuna', 'Italian', 'Turkey', 'Italian / Tuna / Turkey', 'Italian / Turkey, Ham & Cheese', 'Italian & Turkey'].map(option => <option key={option} value={option}>{option}</option>)}
             </select>
             <p style={{ fontSize: 13, color: '#555' }}>{({ 'Regular / No Tuna': 'Heroes 6 / 15 / 16 / 32 / 60 / 71', 'Italian': '2-9 / 2-30 / 2-46', 'Turkey': '2-6 / 2-15 / 2-37', 'Italian / Tuna / Turkey': '2-6 / 2-4 / 2-46', 'Italian / Turkey, Ham & Cheese': '6 / 15 / 46 / 55 / 2-Ham & American', 'Italian & Turkey': '3 / 9 / 15 / 30 / 37 / 46' })[urbanHeroOption]}</p>
-            <p><strong>Total before discount: ${(105 * heroQuantity).toFixed(2)}</strong></p>
+            <p><strong>Total{isUrbanAir ? ' before discount' : ''}: ${(105 * heroQuantity).toFixed(2)}</strong></p>
             <div style={{ display: 'flex', gap: 8 }}>
               <button onClick={saveToCart} style={{ padding: 12, flex: 1, background: '#008C45', color: '#fff', border: 'none', borderRadius: 8 }}>Add to Cart</button>
               <button onClick={() => { setSelectedItem(null); setEditIndex(null); }} style={{ padding: 12, borderRadius: 8 }}>Cancel</button>
@@ -1753,9 +1702,7 @@ return (
                 { feet: 4, label: '4 Foot Number/Letter Hero', wheel: false },
               ].map(option => {
                 const tray = partyHeroPan || partyHeroTray;
-                const price = option.wheel
-                  ? selectedItem.wheelPrices[option.feet]
-                  : (selectedItem.pricePerFoot + (option.feet === 4 ? 2 : 0)) * option.feet + (tray ? 0 : 3);
+                const price = partyHeroPrice(selectedItem, option.feet, option.wheel, tray, customerProgram);
                 const active = partyHeroFeet === option.feet && partyHeroWheel === option.wheel;
                 return (
                   <label key={`${option.feet}-${option.wheel}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px', marginBottom: 8, border: `2px solid ${active ? '#008C45' : '#ddd'}`, borderRadius: 10, cursor: 'pointer', background: active ? '#f0faf4' : '#fff' }}>
@@ -1777,10 +1724,10 @@ return (
                 <input type="checkbox" checked={partyHeroPan} onChange={e => { setPartyHeroPan(e.target.checked); if (e.target.checked) setPartyHeroTray(false); }} style={{ accentColor: '#008C45', width: 18, height: 18 }} />
                 <strong>Pan (remove $3 cutting board fee)</strong>
               </label>
-              <p style={{ fontSize: 13, color: '#555', marginTop: 6 }}>{partyHeroWheel ? 'Wheel selected — no cutting board fee.' : partyHeroPan ? 'Pan selected — no cutting board fee.' : partyHeroTray ? 'Tray selected — no cutting board fee.' : 'Includes $3 cutting board charge per hero.'}</p>
+              <p style={{ fontSize: 13, color: '#555', marginTop: 6 }}>{customerProgram === 'melody' && melodyContractPrice(selectedItem, partyHeroFeet, partyHeroWheel) != null ? 'Melody Lanes contract price — no additional cutting board fee.' : partyHeroWheel ? 'Wheel selected — no cutting board fee.' : partyHeroPan ? 'Pan selected — no cutting board fee.' : partyHeroTray ? 'Tray selected — no cutting board fee.' : 'Includes $3 cutting board charge per hero.'}</p>
             </div>
             {partyHeroFeet === 4 && !partyHeroWheel && <p style={{ fontSize: 13, color: '#555' }}>4FT Number/Letter Hero: +$2 per foot included.</p>}
-            <p><strong>Total: ${((partyHeroWheel && selectedItem.wheelPrices ? selectedItem.wheelPrices[partyHeroFeet] : (selectedItem.pricePerFoot + (partyHeroFeet === 4 ? 2 : 0)) * partyHeroFeet + ((partyHeroPan || partyHeroTray) ? 0 : 3)) * heroQuantity).toFixed(2)}</strong></p>
+            <p><strong>Total: ${(partyHeroPrice(selectedItem, partyHeroFeet, partyHeroWheel, partyHeroPan || partyHeroTray, customerProgram) * heroQuantity).toFixed(2)}</strong></p>
             <div style={{ display: 'flex', gap: 8 }}>
               <button onClick={saveToCart} style={{ background: '#008C45', color: 'white', border: 0, borderRadius: 7, padding: '9px 14px' }}>{editIndex === null ? `Add ${heroQuantity} to Cart` : `Save ${heroQuantity} to Cart`}</button>
               <button onClick={() => { setSelectedItem(null); setEditIndex(null); }} style={{ border: '1px solid #ccc', borderRadius: 7, padding: '9px 14px' }}>Cancel</button>
@@ -1920,20 +1867,33 @@ return (
                 <button type="button" onClick={() => { setShowCart(false); setManualSubtotal(''); }} style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #ccc', background: '#fff', color: '#222', fontWeight: 600, cursor: 'pointer' }}>Close ✕</button>
               </div>
             </div>
+            {/* Customer pricing applies to the entire order, independent of item categories. */}
+            <div style={{ flexShrink: 0, background: '#F4F5F0', borderBottom: '1px solid #ddd', padding: '9px 16px' }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {[[ 'urban', 'Urban Air' ], [ 'melody', 'Melody Lanes' ]].map(([program, label]) => (
+                  <label key={program} style={{ display: 'flex', alignItems: 'center', gap: 6, flex: '1 1 125px', minWidth: 0, padding: '8px', border: customerProgram === program ? '2px solid #008C45' : '1px solid #ccc', borderRadius: 8, background: customerProgram === program ? '#E0F3E8' : '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>
+                    <input type="checkbox" aria-label={label} checked={customerProgram === program} onChange={e => toggleCustomerProgram(program, e.target.checked)} style={{ accentColor: '#008C45', width: 18, height: 18, flexShrink: 0, margin: 0 }} />
+                    {label}
+                  </label>
+                ))}
+              </div>
+              {customerProgram && <div style={{ fontSize: 12, color: '#006B35', marginTop: 6 }}>{isUrbanAir ? '10% off items · Tax exempt · No service fee' : 'Contract hero pricing · Tax exempt · No service fee'}</div>}
+            </div>
             {/* Tax exemption remains accessible even when the cart is scrolled. */}
             <div style={{ flexShrink: 0, padding: '10px 16px', background: '#F4F5F0', borderBottom: '1px solid #ddd', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <div>
                 <strong style={{ fontSize: 15, color: '#222' }}>Tax Exempt</strong>
-                <div style={{ fontSize: 12, color: '#555' }}>{taxExempt ? 'Sales tax disabled' : 'Sales tax enabled'}</div>
+                <div style={{ fontSize: 12, color: '#555' }}>{exemptOnly ? 'Automatically exempt' : taxExempt ? 'Sales tax disabled' : 'Sales tax enabled'}</div>
               </div>
               <button
                 type="button"
                 onClick={() => setTaxExempt(previous => !previous)}
-                aria-pressed={taxExempt}
-                aria-label={taxExempt ? 'Remove tax exemption' : 'Apply tax exemption'}
-                style={{ padding: '9px 14px', minWidth: 100, borderRadius: 8, border: taxExempt ? '2px solid #008C45' : '1px solid #aaa', background: taxExempt ? '#E0F3E8' : '#fff', color: taxExempt ? '#006B35' : '#222', fontWeight: 700, cursor: 'pointer', fontSize: 14 }}
+                disabled={exemptOnly}
+                aria-pressed={effectiveTaxExempt}
+                aria-label={exemptOnly ? 'Customer tax exemption active' : effectiveTaxExempt ? 'Remove tax exemption' : 'Apply tax exemption'}
+                style={{ padding: '9px 14px', minWidth: 100, borderRadius: 8, border: effectiveTaxExempt ? '2px solid #008C45' : '1px solid #aaa', background: effectiveTaxExempt ? '#E0F3E8' : '#fff', color: effectiveTaxExempt ? '#006B35' : '#222', fontWeight: 700, cursor: 'pointer', fontSize: 14 }}
               >
-                {taxExempt ? '✓ Exempt ON' : 'Exempt OFF'}
+                {effectiveTaxExempt ? '✓ Exempt ON' : 'Exempt OFF'}
               </button>
             </div>
             <div style={{ padding: '16px 0', overflowY: 'auto', minHeight: 0, flex: 1, overscrollBehavior: 'contain', WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}>
@@ -1998,6 +1958,9 @@ return (
                       <button type="button" aria-label={`Increase quantity of ${item.name}`} disabled={item.quantity >= 99} onClick={() => changeCartQuantity(item.indexes, 1)} style={{ width: 30, height: 34, flexShrink: 0, borderRadius: 7, border: '1px solid #008C45', background: '#008C45', color: '#fff', fontSize: 19, fontWeight: 700, opacity: item.quantity >= 99 ? 0.4 : 1 }}>+</button>
                     </div>
                   </div>
+                  {customerProgram === 'melody' && melodyContractPrice(item, item.feet, item.partyHeroWheel) != null && (
+                    <div style={{ marginTop: 4, fontSize: 12, color: '#008C45' }}>Melody Lanes price: ${item.price.toFixed(2)} per hero</div>
+                  )}
                   {item.quantity > 1 && (
                     <div style={{ marginTop: 6, fontSize: 14, fontWeight: 700 }}>
                       Total: ${item.total.toFixed(2)}
@@ -2070,12 +2033,12 @@ return (
                 </label>
               </div>
               {appetizerSpecialGroups > 0 && <p style={{ color: '#008C45', fontWeight: 600 }}>5 for $6 Special × {appetizerSpecialGroups}: −${appetizerSpecialDiscount.toFixed(2)}{manualSubtotal ? ' (manual subtotal overrides)' : ''}</p>}
-              {urbanAirSubtotal > 0 && <p>Urban Air Discount (10%): −${urbanAirDiscount.toFixed(2)}</p>}
-              {urbanAirSubtotal > 0 && <p>Subtotal After Discount: ${subtotalAfterDiscount.toFixed(2)}</p>}
+              {isUrbanAir && <p>Urban Air Discount (10%): −${urbanAirDiscount.toFixed(2)}</p>}
+              {isUrbanAir && <p>Subtotal After Discount: ${subtotalAfterDiscount.toFixed(2)}</p>}
               <p>Subtotal with Tip &amp; Delivery Fee: ${subtotalWithTipAndDelivery.toFixed(2)}</p>
-              <p>{exemptOnly ? 'Sales Tax (8.875%): Exempt' : `Sales Tax (${taxExempt ? 'Exempt' : urbanAirSubtotal > 0 || melodySubtotal > 0 ? '8.875% on non-exempt items only' : '8.875%'}): $${tax.toFixed(2)}`}</p>
+              <p>{exemptOnly ? 'Sales Tax (8.875%): Exempt' : `Sales Tax (${taxExempt ? 'Exempt' : '8.875%'}): $${tax.toFixed(2)}`}</p>
               {!exemptOnly && <p>Subtotal with Tax: ${subtotalWithTax.toFixed(2)}</p>}
-              <p>{exemptOnly ? 'Service Fee (3.95%): N/A' : `Service Fee (${urbanAirSubtotal > 0 || melodySubtotal > 0 ? '3.95% on non-exempt items only' : '3.95%'}): $${serviceFee.toFixed(2)}`}</p>
+              <p>{exemptOnly ? 'Service Fee (3.95%): N/A' : `Service Fee (3.95%): $${serviceFee.toFixed(2)}`}</p>
               <p><strong>Final Total: ${finalTotal.toFixed(2)}</strong></p>
               <button type="button" disabled={!cart.length} onClick={() => setShowInvoice(true)} style={{width:'100%',padding:12,background:'#008C45',color:'#fff',border:0,borderRadius:8,fontWeight:700}}>Generate Invoice</button>
             </div>
