@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 const items = [
+  { id: "HERO_PLATTER", name: "Hero Platter", category: "Platters – Catering", price: 0, description: "Build a platter with individual heroes at regular menu prices" },
   // Party Heroes: per-foot pricing plus a single $3 cutting board fee.
   { id: '#22', name: 'Custom', price: 0 },
   { id: '#1', name: '#1', price: 16, category: 'Regular Heroes' , description: "Frank Sinatra — Salami, Fresh Mozzarella, Olive Oil, Salt, Black Pepper And Oregano" },
@@ -446,7 +447,6 @@ const items = [
   {"id": "BR_17", "name": "Grape Jelly", "category": "Breakfast – Catering", "price": 7.5, "poundPrice": 7.5},
   {"id": "BR_18", "name": "Egg Salad", "category": "Breakfast – Catering", "price": 9, "poundPrice": 9},
   {"id": "BR_19", "name": "Tuna Fish/Chicken Salad", "category": "Breakfast – Catering", "price": 12, "poundPrice": 12},
-  { id: "HERO_PLATTER", name: "Hero Platter", category: "Platters – Catering", price: 0, description: "Build a platter with individual heroes at regular menu prices" },
   {"id": "PL_1", "name": "Wrap Platter", "category": "Platters – Catering", "price": 65, "smallPrice": 65, "largePrice": 125},
   {"id": "PL_2", "name": "Antipasto Platter", "category": "Platters – Catering", "price": 99, "smallPrice": 99, "largePrice": 175},
   {"id": "PL_3", "name": "Mozzarella & Tomato Platter", "category": "Platters – Catering", "price": 65, "smallPrice": 65, "largePrice": 125},
@@ -967,9 +967,14 @@ function App() {
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9#]+/g, ' ').trim()
     .replace(/\broast(?:ed)?\s*beef\b/g, 'roast beef');
+  // The same platter builder appears first on the home screen, in each
+  // individual hero category, and under Platters – Catering.
+  const belongsToCategory = (item, cat) => cat === 'All' || item.category === cat ||
+    (item.id === HERO_PLATTER_ID && heroCategories.includes(cat));
+
   const normalizedSearch = normalizeItemSearch(searchTerm);
   const filteredItems = items.filter(item => {
-    if (activeCategory !== 'All' && item.category !== activeCategory) return false;
+    if (!belongsToCategory(item, activeCategory)) return false;
     if (!normalizedSearch) return true;
     const searchable = normalizeItemSearch([item.name, item.id, item.description].filter(Boolean).join(' '));
     return normalizedSearch.split(/\s+/).every(word => searchable.includes(word));
@@ -977,7 +982,7 @@ function App() {
 
   const getItemCountInCategory = (cat) => {
     if (cat === 'All') return items.length;
-    return items.filter(item => item.category === cat).length;
+    return items.filter(item => belongsToCategory(item, cat)).length;
   };
 
   const toggleAddonCategory = (title) => {
